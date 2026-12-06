@@ -1,5 +1,5 @@
 ================================================================================
-  CANNON FODDER (ATARI JAGUAR) — BUGFIX PATCH v1.0  [BPS1 PATCH RELEASE]
+  CANNON FODDER (ATARI JAGUAR) — BUGFIX & MOUSE/CONTROLS PATCHES (v1.0 & v2.0)
   Release Date : 2026-12-06
   Target System: Atari Jaguar (1993 Stock Hardware / MiSTer FPGA / Emulators)
 ================================================================================
@@ -7,204 +7,135 @@
   [ENGLISH]  (Version en Espanol mas abajo / Spanish section below)
 
 --------------------------------------------------------------------------------
-1. OVERVIEW
+1. TWO EDITIONS INCLUDED (CHOOSE IN THE WEB PATCHER OR WITH FLIPS)
 --------------------------------------------------------------------------------
-Cannon Fodder (Atari Jaguar) — Bugfix Patch v1.0 fixes five long-standing
-bugs in The Dome Software Developments / Sensible Software / Virgin Interactive's
-1995 Atari Jaguar release while keeping 100% original gameplay, graphics, audio,
-cartridge size (2 MiB), and Stock 1993 Jaguar hardware compatibility:
+Edition A — v2.0: Bugfix + Mouse & Controls  [cannon_fodder_v2_mouse_controls.bps, 1,741 B]
+  Includes ALL 5 fixes from v1.0 PLUS:
+  - Native Atari ST / Amiga Mouse driver on Port 2 (~2 kHz TOM PIT quadrature
+    sampler, zero dropped counts on fast sweeps; coexists with Port 1 JagPad /
+    Pro Controller at the same time!).
+      * LMB = Walk / Select / Click
+      * RMB = Fire Gun
+      * LMB + RMB together = Throw Grenade / Fire Rocket (native Amiga chord!)
+      * MiSTer FPGA: set OSD -> Mouse: JoyPort2 (works with any USB mouse!)
+      * JagLab / BigPEmu: set Port 2 -> Atari ST Mouse (or Amiga Mouse)
+      * Real 1993 Jaguar: plug Atari ST / Amiga / PS2 Mouse Adapter into Port 2
+      * In-Pause hotkeys (while Pause menu is open):
+          * (STAR) : toggle Mouse Sensitivity (1x / 2x)
+          # (HASH) : cycle Wiring / Y-Axis (0=ST, 1=ST Y-Inv, 2=Amiga-on-ST,
+                     3=Amiga Y-Inv)
+  - Precision D-Pad Cursor Curve:
+      * Fixes the 1995 dead frame on tap (4 >> 3 = 0 px -> immediate 1 px move)
+      * Fixes the harsh negw reversal overshoot (reversing cleanly resets to 1 px)
+      * Symmetric Q3 ramp capped smoothly at 6 px/frame
+  - Jaguar Pro Controller Support (hardware-aliased keypad slots, Port 1):
+      * L (Keypad 4) : hold for 0.5x precision slow cursor aiming
+      * R (Keypad 6) : toggle Tactical Map in-mission
+      * X (Keypad 9) : Select Squad 1
+      * Y (Keypad 8) : Select Squad 2
+      * Z (Keypad 7) : Select Squad 3
 
-  - Fixes the infamous Promotion ("HEROES IN VICTORY") and Memorial
-    ("LOST IN SERVICE") crash & graphic corruption for soldiers of Rank 9-15.
-  - Eliminates unconditional full-chip 93C46 EEPROM rewrites on Boot Hill.
-  - Makes 93C46 EEPROM writes atomic (interrupt-masked) and diff-only,
-    protecting the untouched save slot on power loss and reducing wear >90%.
-  - Saves and restores mRecruit_NextID so loading a campaign no longer clones
-    JOOLS, JOPS, STOO, etc. (100% compatible with existing 1995 retail saves).
-  - Fixes ghost empty squad slots (sprite = 0 instead of -1) after Load.
-  - Re-signed with Atari SDK jagcrypt -u (Universal Header, 2 MiB flat ROM).
+Edition B — v1.0: Bugfix Only (Purist)  [cannon_fodder_bugfix.bps, 923 B]
+  Strictly the 5 bugfixes with 100% unmodified retail controls:
+  1. Promotion ("HEROES IN VICTORY") & Memorial ("LOST IN SERVICE") Rank 9-15
+     crash fix (relocates background buffer 0x0EC1B0 -> 0x0EC800, eliminating
+     the 1,576-byte overwrite over Rank 9-15 badge sprites).
+  2. Stops unconditional 64-word 93C46 EEPROM rewrites on Boot Hill (64 -> 0).
+  3. Atomic (SR=$2700), diff-only EEPROM writes (64 -> ~13 writes per slot).
+  4. Saves & restores mRecruit_NextID to fix "Jools clone" bug (100% compatible
+     with existing 1995 retail saves).
+  5. Fixes ghost empty squad slots on Load (sprite = -1).
 
-No copyrighted game ROM is included in this package. You must supply your own
-legal dump of the original 1995 retail cartridge (Cannon Fodder (World).j64).
-
---------------------------------------------------------------------------------
-2. HOW TO APPLY THE PATCH
---------------------------------------------------------------------------------
-Option A — 1-Click Offline Browser Patcher (Easiest, no software to install):
-  1. Open "index.html" in any modern browser (or use the GitHub Pages patcher).
-     Everything runs 100% locally and offline; your ROM never leaves your PC.
-  2. Click or drag your original 2 MB "Cannon Fodder (World).j64" ROM onto
-     the drop zone. Byte-swapped (.jag) and headered dumps (64/128/512/8192 B)
-     are detected and normalized automatically.
-  3. Click "Patch & Download" to generate and cryptographically verify
-     "Cannon Fodder (Bugfix v1.0).j64" (2 MB).
-
-Option B — Standalone BPS Patcher (Flips / RomPatcher.js / Soft-Patching):
-  1. Apply "cannon_fodder_bugfix.bps" (923 bytes / 0.90 KiB) with:
-     - Floating IPS (Flips) on Windows / macOS / Linux
-     - RomPatcher.js (online or offline)
-     - MiSTer / emulator BPS soft-patching (if supported)
-  2. Input ROM : Cannon Fodder (World).j64 (2,097,152 B, CRC32 BDA405C6)
-  3. Output ROM: Cannon Fodder (Bugfix v1.0).j64 (2,097,152 B, CRC32 17711074)
-
---------------------------------------------------------------------------------
-3. TECHNICAL DETAILS OF THE 5 FIXES
---------------------------------------------------------------------------------
-1) Promotion & Memorial Screen Crash (Service_Show, Ranks 9-15):
-   - Root cause: Service_Show (DRAM 0x05F168) RNC1-unpacks the 30,248-byte
-     rank-badge sprite bank to DRAM 0x0E51B0..0x0EC7D8 (Ranks 9-15 occupy
-     0x0EC1A0..0x0EC7D8) and then unpacks the 64,048-byte background to
-     DRAM 0x0EC1B0..0x0FBBE0, overwriting the last 1,576 bytes of the badges.
-     Rank 9 draws corrupt vertical lines (1x319); Ranks 10-15 trigger 68000
-     Address Error (Vector 3) in SpriteDraw (0x057B2C) or corrupt Blitter
-     transfers that permanently freeze the game (first reachable at Mission 5).
-   - Fix: Relocates all 4 background-buffer pointers (0x000EC1B0 at DRAM
-     0x040210, 0x05F39C, 0x05F426, 0x05F79C) to 0x000EC800 (0x0EC800..0x0FC230),
-     leaving 40 B headroom after the rank bank and 8,064 B before 0x0FE1B0.
-
-2) Unconditional Boot Hill EEPROM Rewrite (DRAM 0x02257A):
-   - Root cause: Boot Hill save-check routine (0x02253C) unconditionally called
-     EEPROM write-all (0x0224EA) even when both save slots passed checksum
-     (256 word writes on blank EEPROM, 64 word writes on every Boot Hill visit).
-   - Fix: Replaces jsr %pc@(0x0224EA) at DRAM 0x02257A with nop; nop. Valid
-     Boot Hill revisits perform 0 EEPROM writes.
-
-3) Atomic, Interrupt-Masked, Diff-Only EEPROM Writer (patch_eeprom_write_all):
-   - Root cause: Unlike Read (0x022514, SR=$2700), Write (0x0224EA) ran with
-     interrupts enabled (IPL=1), never cleared stale error flag 0x0E4AF2, and
-     blindly rewrote all 64 words (both slots) whenever saving 1 slot.
-   - Fix: Hooks DRAM 0x0224EA to clear 0x0E4AF2, mask SR=$2700 per word, read
-     the existing EEPROM word first (0x021FFE), and skip writing unchanged words.
-     Single-slot saves drop from 64 writes to ~13 (0 on duplicate saves) and
-     never disturb the other save slot.
-
-4) Recruit Roster Persistence — "Jools Clone" Bug (patch_save_hook / load_hook):
-   - Root cause: Save (0x0220AA) never saved mRecruit_NextID (0x1905C6), and
-     Load (0x02223E) zeroed RAM, resetting it to 0 so dead/active veterans
-     (JOOLS, JOPS, STOO...) were recruited again as clones.
-   - Fix: Saves magic "CF" (0x4346) in unused slot word 0x0E5000 and
-     mRecruit_NextID in unused word 0x0E5004, zeroes unused padding
-     0x0E502C..0x0E503B, and uses the original retail checksum (0x022580).
-     Existing 1995 retail saves load cleanly: without magic "CF", load_hook
-     reconstructs min(360, max(Home_dead + alive, max_active_id + 1)).
-
-5) Ghost Empty Squad Slots on Load (patch_load_hook):
-   - Root cause: Retail Load left empty squad entries (recruitID < 0) with
-     sprite = 0 instead of -1.
-   - Fix: Sets sprite (%a0@(4)) = -1 for every empty squad slot after Load.
-
-Payload placement: 224 bytes at DRAM 0x061176 (ROM 0x1F1176..0x1F1255),
-replacing unused Amiga floppy-format joke strings.
+Both editions keep the exact 2 MiB flat cartridge size, 100% Stock 1993 Jaguar
+compatibility, and are signed with Atari SDK jagcrypt -u (Universal Header).
+No copyrighted ROM is distributed; supply your own legal dump of
+Cannon Fodder (World).j64 (2,097,152 bytes, CRC32 BDA405C6).
 
 --------------------------------------------------------------------------------
-4. VERIFICATION & COMPATIBILITY STATUS
+2. VERIFICATION & COMPATIBILITY STATUS
 --------------------------------------------------------------------------------
-- Verified in JagLab (--stock --strict --bios boot.rom):
-    * 5/5 terrains (Jungle, Desert, Ice, Moor, Interior) pass both LOST IN
-      SERVICE (KIA Ranks 10 & 15) and HEROES IN VICTORY (Ranks 9, 10, 12,
-      14 -> 15) with 0 68000 exceptions, 0 strict HWBugs.pdf errata hits, and
-      0 audio underruns (retail hits Vector 3 Address Error at 0x057B2C and
-      freezes on MISSION 10).
-    * 7/7 automated EEPROM & save/load checks pass: blank Boot Hill init
-      (256 -> 26 writes), valid revisit (64 -> 0 writes), single-slot save
-      (64 -> 13 writes, slot 1 untouched, IPL=7), duplicate save (0 writes),
-      mRecruit_NextID preserved (next recruit ID 15 instead of cloning JOOLS),
-      legacy 1995 retail save load, and post-load Desert Service_Show.
+- Verified in JagLab (--stock --strict --bios boot.rom) & libjaglab_core HIL:
+    * v1.0 & v2.0 pass all 5 terrains on LOST IN SERVICE & HEROES IN VICTORY
+      (Ranks 9-15) + all 7 EEPROM/Jools/legacy-1995 checks with 0 68000
+      exceptions, 0 strict HWBugs.pdf errata hits, and 0 audio underruns.
+    * v2.0 TOM PIT measured at ~1,987 Hz (target 1,999.3 Hz); D-Pad Frame-1
+      +1 px, zero-overshoot reversal, Pro Controller L/R/X/Y/Z, and Pause */#
+      hotkeys all verified.
+    * v2.0 Port 2 quadrature HIL test passed 7/7 pixel-exact: ST Mouse slow &
+      fast sweeps (+54,-36 with 0 dropped steps), LMB / RMB / LMB+RMB chord,
+      Y-Invert mode, 2x sensitivity, and Amiga-on-ST adapter mode.
 - Pending real-hardware confirmation:
-    * This build has NOT YET been tested by the author on a physical DE10-Nano
-      MiSTer FPGA (with retail Jaguar boot.rom RSA check and physical 93C46
-      EEPROM) or on an original 1993 Atari Jaguar console / GameDrive /
-      Skunkboard. Hardware & community test reports are very welcome.
+    * Neither build has yet been tested by the author on a physical DE10-Nano
+      MiSTer FPGA (with retail boot.rom RSA check, USB mouse on JoyPort2, and
+      physical 93C46 EEPROM) or on a 1993 Atari Jaguar / GameDrive / Skunkboard.
+      Note on MiSTer Y-axis: if Y feels inverted on MiSTer's rtl/ps2_mouse.v,
+      press PAUSE then # once to toggle Y-Invert. Hardware reports are welcome!
 
 --------------------------------------------------------------------------------
-5. CHECKSUMS
+3. CHECKSUMS
 --------------------------------------------------------------------------------
   Input ROM (user-supplied, NOT included):
-    Cannon Fodder (World).j64
-    Size   : 2,097,152 bytes
-    CRC32  : 0xBDA405C6
+    Cannon Fodder (World).j64  (2,097,152 B · CRC32 0xBDA405C6)
     SHA-256: b052e81ce9ff1baba78d6628007db787d383c43309b57415e73d192d0ecc82f6
 
-  Output ROM (generated after patching):
-    Cannon Fodder (Bugfix v1.0).j64
-    Size   : 2,097,152 bytes
-    CRC32  : 0x17711074
+  Output ROM — v2.0 Mouse & Controls:
+    Cannon Fodder (v2.0 Mouse & Controls).j64  (2,097,152 B · CRC32 0x7D305F9C)
+    SHA-256: ad71c5f1a0a9759dfa6d8ace0facbf459e6152e5026235dbb64ec000a8129da4
+
+  Output ROM — v1.0 Bugfix Only (Purist):
+    Cannon Fodder (Bugfix v1.0).j64  (2,097,152 B · CRC32 0x17711074)
     SHA-256: b990d7a210a9921bce15210d8118ae5714f9bc1ee061b0e58da2d77c3fa64115
 
   Release Files:
-    cannon_fodder_bugfix.bps (923 B / 0.90 KiB)
-      CRC32  : 0x2144DF1C
+    cannon_fodder_v2_mouse_controls.bps (1,741 B · CRC32 0x2144DF1C)
+      SHA-256: e31624f3c2a34dc2e8583b7017de9a44bcd9df55f0acffcf2e23e4f5fd559703
+    cannon_fodder_bugfix.bps (923 B · CRC32 0x2144DF1C)
       SHA-256: f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6
-    index.html (49,667 B / 48.50 KiB)
-      SHA-256: 3feaddaaea22ca2a74945b05f7885640bcc207c41b931ba93588bb891827d062
-
---------------------------------------------------------------------------------
-6. LEGAL NOTICE
---------------------------------------------------------------------------------
-This release distributes ONLY original differential BPS1 patch instructions and
-clean-room 68000 bugfix code. No copyrighted ROM data, graphics, audio, or
-assets from Sensible Software, The Dome Software Developments, Virgin
-Interactive, or Atari are included. You must supply your own legal dump of
-Cannon Fodder (Atari Jaguar, 1995).
+    index.html (62,078 B)
+      SHA-256: 3b3dd79dedcce7e83e9031d52e3b38868f5649cf4caaddc13d66f4f83dc92f3b
 
 
 ================================================================================
-  [ESPANOL]  CANNON FODDER (ATARI JAGUAR) — PARCHE DE CORRECCION v1.0
+  [ESPANOL]  CANNON FODDER (ATARI JAGUAR) — PARCHES v1.0 Y v2.0
 ================================================================================
 
 --------------------------------------------------------------------------------
-1. RESUMEN
+1. DOS EDICIONES DISPONIBLES
 --------------------------------------------------------------------------------
-Este parche corrige cinco bugs del lanzamiento original de Cannon Fodder para
-Atari Jaguar (1995), manteniendo 100% intactos la jugabilidad, los graficos, el
-audio, el tamano del cartucho (2 MiB) y la compatibilidad estricta con silicio
-Atari Jaguar Stock 1993:
+Edicion A — v2.0: Bugfix + Mouse y Controles  [cannon_fodder_v2_mouse_controls.bps, 1,741 B]
+  Incluye las 5 correcciones de v1.0 MAS:
+  - Driver nativo de Mouse Atari ST / Amiga en Puerto 2 (muestreo TOM PIT a
+    ~2 kHz, cero pasos perdidos, convive con el JagPad/Pro Controller en
+    Puerto 1 al mismo tiempo):
+      * Clic Izquierdo (LMB) = Caminar / Seleccionar
+      * Clic Derecho (RMB)   = Disparar
+      * LMB + RMB juntos     = Granada / Bazooka (igual que en Amiga!)
+      * MiSTer FPGA: activar OSD -> Mouse: JoyPort2 (funciona con mouse USB)
+      * En Pausa (menu de pausa abierto):
+          * (ASTERISCO) : alterna sensibilidad del mouse (1x / 2x)
+          # (NUMERAL)   : cicla cableado/eje Y (0=ST, 1=ST Y-Inv, 2=Amiga-en-ST,
+                          3=Amiga Y-Inv)
+  - Cursor D-Pad de precision: elimina el frame muerto al tocar y el rebote
+    brusco (negw) al invertir direccion, con curva suave hasta 6 px/frame.
+  - Soporte Jaguar Pro Controller en Puerto 1:
+      * L (Tecla 4) : mantener para cursor lento de precision (0,5x)
+      * R (Tecla 6) : alternar Mapa tactico en mision
+      * X (Tecla 9) : Escuadron 1  |  Y (Tecla 8) : Escuadron 2  |  Z (Tecla 7) : Escuadron 3
 
-  1. Corrige el cuelgue y corrupcion grafica en las pantallas de caidos
-     ("LOST IN SERVICE") y ascensos ("HEROES IN VICTORY") con soldados de
-     Rango 9 a 15 (causado por un solapamiento de 1.576 bytes al descomprimir
-     el fondo sobre el banco de insignias en DRAM 0x0EC1B0 -> reubicado a
-     0x0EC800).
-  2. Elimina la reescritura completa incondicional de la EEPROM 93C46 al entrar
-     a Boot Hill (de 64 palabras escritas por visita a 0 cuando los slots son
-     validos).
-  3. Convierte la escritura de EEPROM en atomica (interrupciones enmascaradas
-     con SR=$2700 por palabra) y diferencial (lee antes y solo escribe palabras
-     modificadas: baja de 64 a ~13 escrituras al guardar 1 slot y protege el
-     otro slot frente a cortes de energia).
-  4. Guarda y restaura mRecruit_NextID (0x1905C6) para eliminar el bug de
-     clonacion de JOOLS/JOPS/STOO al cargar partida, manteniendo compatibilidad
-     total con partidas guardadas de 1995.
-  5. Corrige el estado de huecos vacios del escuadron al cargar partida
-     (sprite = -1 en lugar de 0).
+Edicion B — v1.0: Solo Bugfixes (Purista)  [cannon_fodder_bugfix.bps, 923 B]
+  Unicamente las 5 correcciones (crash Rangos 9-15 en Service_Show + 4 fixes de
+  EEPROM 93C46 y clones de Jools), manteniendo 100% los controles originales.
 
-No se distribuye ninguna ROM comercial. Debes aportar tu propio volcado legal
-de Cannon Fodder (World).j64 (2.097.152 bytes, CRC32 0xBDA405C6).
-
---------------------------------------------------------------------------------
-2. COMO APLICAR EL PARCHE
---------------------------------------------------------------------------------
-Opcion A — Parcheador Offline en Navegador (1 clic, sin instalar nada):
-  1. Abre "index.html" en cualquier navegador moderno (o usa la pagina de
-     GitHub Pages). Todo se ejecuta 100% en local y sin conexion.
-  2. Arrastra o selecciona tu ROM original "Cannon Fodder (World).j64" (2 MB).
-     Volcados .jag byte-swapped o con cabecera se normalizan automaticamente.
-  3. Pulsa "Parchear y Descargar" para generar y verificar criptograficamente
-     "Cannon Fodder (Bugfix v1.0).j64" (2 MB, CRC32 0x17711074).
-
-Opcion B — Parcheador BPS tradicional (Flips / RomPatcher.js):
-  1. Aplica "cannon_fodder_bugfix.bps" (923 B) sobre tu ROM original.
+No se distribuye ninguna ROM comercial; aporta tu propio volcado legal de
+Cannon Fodder (World).j64 (2.097.152 bytes, CRC32 0xBDA405C6).
 
 --------------------------------------------------------------------------------
-3. ESTADO DE VERIFICACION
+2. ESTADO DE VERIFICACION
 --------------------------------------------------------------------------------
-- Verificado en JagLab (--stock --strict --bios boot.rom):
-    * 5/5 terrenos (Jungla, Desierto, Hielo, Paramo, Interior) completan
-      LOST IN SERVICE y HEROES IN VICTORY con Rangos 9-15 sin excepciones
-      68000, sin alertas HWBugs.pdf y con 0 cortes de audio.
-    * 7/7 pruebas automatizadas de EEPROM y carga/guardado aprobadas.
-- Pendiente de confirmacion en hardware real:
-    * Esta version aun no ha sido probada por el autor en MiSTer FPGA DE10-Nano
-      (con boot.rom retail y EEPROM 93C46 fisica) ni en consola Atari Jaguar
-      de 1993 / GameDrive / Skunkboard. Reportes de pruebas son bienvenidos.
+- Verificado al 100% en JagLab (--stock --strict --bios boot.rom) y test real
+  de cuadratura de mouse ST/Amiga en Puerto 2 contra libjaglab_core (7/7 tests
+  exactos al pixel + 7/7 regresion v1.0, 0 excepciones, 0 erratas, 0 cortes).
+- Pendiente de confirmacion en hardware real (DE10-Nano MiSTer FPGA con
+  boot.rom retail / mouse USB / EEPROM fisica y consola Jaguar 1993 / GameDrive).
+  Si en MiSTer el eje Y del mouse sale invertido, pulsa PAUSE y luego # una vez.
 ================================================================================

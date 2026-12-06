@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="1-click offline BPS1 web patcher for Cannon Fodder (Atari Jaguar) — fixes the Rank 9-15 Promotion &amp; Memorial crash and 93C46 EEPROM save/load bugs.">
-<title>Cannon Fodder (Atari Jaguar) — Bugfix Patch v1.0 Offline BPS1 Patcher</title>
+<meta name="description" content="1-click local browser BPS1 patcher for Cannon Fodder (Atari Jaguar) — choose v2.0 (Bugfix + Port 2 ST/Amiga Mouse, Precision D-Pad &amp; Pro Controller) or v1.0 (Purist Bugfix Only).">
+<title>Cannon Fodder (Atari Jaguar) — Bugfix &amp; Mouse Patcher (v2.0 / v1.0)</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -163,7 +163,7 @@
   }
 
   .wrap {
-    max-width: 820px;
+    max-width: 840px;
     width: 100%;
     margin: 0 auto;
     padding: 0 20px;
@@ -235,12 +235,12 @@
 
   main.wrap {
     flex: 1;
-    padding-top: 36px;
+    padding-top: 34px;
     padding-bottom: 48px;
   }
 
   .hero {
-    padding-bottom: 28px;
+    padding-bottom: 26px;
     border-bottom: 1px solid var(--border);
   }
 
@@ -292,7 +292,7 @@
   }
 
   .section {
-    padding: 28px 0;
+    padding: 26px 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -309,11 +309,86 @@
     margin: 0 0 14px 0;
   }
 
+  /* Accessible Edition Selector Fieldset */
+  .edition-fieldset {
+    border: 0;
+    margin: 0 0 18px 0;
+    padding: 0;
+  }
+
+  .edition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .edition-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .edition-option:hover {
+    border-color: var(--accent);
+  }
+
+  .edition-option:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }
+
+  .edition-option:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .edition-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .edition-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .edition-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .edition-badge-muted {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+  }
+
+  .edition-desc {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
   .dropzone {
     position: relative;
     display: block;
     width: 100%;
-    padding: 30px 20px;
+    padding: 28px 20px;
     text-align: center;
     border: 2px dashed var(--border-strong);
     border-radius: 12px;
@@ -562,14 +637,6 @@
     word-break: break-all;
   }
 
-  code {
-    font-family: var(--mono);
-    font-size: 0.88em;
-    background: var(--surface-alt);
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
-
   .legal {
     margin: 16px 0 0 0;
     font-size: 12.5px;
@@ -625,9 +692,9 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <span class="brand">CANNON FODDER <span class="brand-accent">BUGFIX v1.0</span> · ATARI JAGUAR</span>
+    <span class="brand">CANNON FODDER <span class="brand-accent">BUGFIX &amp; MOUSE</span> · ATARI JAGUAR</span>
     <div class="topbar-right">
-      <span class="pill-meta" id="topMeta">BPS1 · 100% offline</span>
+      <span class="pill-meta" id="topMeta">BPS1 · 100% local in browser</span>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">EN</button>
         <button type="button" class="lang-btn" id="btnEs" aria-pressed="false">ES</button>
@@ -638,20 +705,44 @@
 
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow" id="heroEyebrow">Atari Jaguar (1993 Stock) · Differential BPS1 Patch</p>
-    <h1 id="main-content" tabindex="-1">Cannon Fodder — Bugfix Patch v1.0</h1>
-    <p class="lead" id="heroLead">Fix the infamous Promotion &amp; Memorial screen crash (Ranks 9–15) and 93C46 EEPROM save/load bugs directly in your browser. Everything runs 100% locally and offline — your ROM never leaves your computer.</p>
+    <p class="eyebrow" id="heroEyebrow">Atari Jaguar (1993 Stock) · Differential BPS1 Patcher</p>
+    <h1 id="main-content" tabindex="-1">Cannon Fodder — Bugfix &amp; Mouse Patcher</h1>
+    <p class="lead" id="heroLead">Fix the infamous Rank 9–15 Promotion &amp; Memorial crash, harden 93C46 EEPROM saves, and optionally add native Atari ST/Amiga Mouse, Precision D-Pad &amp; Pro Controller support. Patching runs 100% locally in your browser — your ROM is never uploaded.</p>
     <ul class="chips" id="heroChips" role="list">
       <li>Rank 9–15 Crash Fixed</li>
-      <li>93C46 EEPROM Hardened</li>
-      <li>Jools Clone Fix</li>
+      <li>Port 2 ST/Amiga Mouse</li>
+      <li>Precision D-Pad + Pro Pad</li>
+      <li>93C46 EEPROM + Jools Fix</li>
       <li>2 MiB · jagcrypt -u</li>
-      <li>CRC32 + SHA-256 Verified</li>
     </ul>
   </section>
 
   <section class="section">
-    <h2 id="stepTitle">1. Select your original 1995 Cannon Fodder ROM</h2>
+    <h2 id="editionTitle">1. Choose your edition</h2>
+    <fieldset class="edition-fieldset">
+      <legend class="visually-hidden" id="editionLegend">Patch edition</legend>
+      <div class="edition-grid">
+        <label class="edition-option" for="edV2">
+          <input class="visually-hidden" type="radio" name="edition" id="edV2" value="v2" checked>
+          <span class="edition-head">
+            <span class="edition-name" id="edV2Name">v2.0 — Bugfix + Mouse &amp; Controls</span>
+            <span class="edition-badge" id="edV2Badge">Recommended</span>
+          </span>
+          <span class="edition-desc" id="edV2Desc">All 5 bugfixes + native Port 2 ST/Amiga Mouse (2 kHz PIT), Precision D-Pad curve &amp; Jaguar Pro Controller support.</span>
+        </label>
+
+        <label class="edition-option" for="edV1">
+          <input class="visually-hidden" type="radio" name="edition" id="edV1" value="v1">
+          <span class="edition-head">
+            <span class="edition-name" id="edV1Name">v1.0 — Bugfix Only</span>
+            <span class="edition-badge edition-badge-muted" id="edV1Badge">Purist</span>
+          </span>
+          <span class="edition-desc" id="edV1Desc">Strictly the 5 bugfixes (Rank 9–15 crash + 4 EEPROM/Jools fixes) with 100% unmodified 1995 retail controls.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <h2 id="stepTitle">2. Select your original 1995 Cannon Fodder ROM</h2>
     <label class="dropzone" id="dropzone" for="romInput">
       <input class="visually-hidden" type="file" id="romInput" accept=".j64,.jag,.rom,.bin" aria-describedby="dropHint">
       <span class="drop-title" id="dropTitle">Click here or drag &amp; drop Cannon Fodder (World).j64 (2 MB)</span>
@@ -661,21 +752,26 @@
     <div class="status-box" id="statusBox" role="status" aria-live="polite" aria-atomic="true">Waiting for your original 2 MB Cannon Fodder ROM...</div>
 
     <div class="actions">
-      <button type="button" class="primary-btn" id="applyBtn" disabled>Patch &amp; Download Cannon Fodder (Bugfix v1.0).j64</button>
-      <a class="secondary-link" id="bpsDownload" href="cannon_fodder_bugfix.bps" download="cannon_fodder_bugfix.bps">Download .bps</a>
+      <button type="button" class="primary-btn" id="applyBtn" disabled>Patch &amp; Download Cannon Fodder (v2.0 Mouse &amp; Controls).j64</button>
+      <a class="secondary-link" id="bpsDownload" href="cannon_fodder_v2_mouse_controls.bps" download="cannon_fodder_v2_mouse_controls.bps">Download .bps</a>
     </div>
   </section>
 
   <section class="section">
-    <h2 id="highlightsTitle">What is fixed in Bugfix v1.0</h2>
+    <h2 id="highlightsTitle">What is included</h2>
     <div class="grid" id="highlightsGrid"></div>
   </section>
 
   <section class="section">
-    <h2 id="infoTitle">Root Causes, Verification &amp; Checksums</h2>
+    <h2 id="infoTitle">Controls, Technical Notes &amp; Checksums</h2>
+
+    <details open>
+      <summary id="ctrlSummary">v2.0 Mouse, Pro Controller &amp; Pause Hotkeys Guide</summary>
+      <div class="details-body" id="ctrlBody"></div>
+    </details>
 
     <details>
-      <summary id="techSummary">Technical Breakdown of the 5 Fixes (68000 / RNC1 / 93C46)</summary>
+      <summary id="techSummary">Technical Breakdown (68000 / RNC1 / 93C46 / TOM PIT 2 kHz)</summary>
       <div class="details-body" id="techBody"></div>
     </details>
 
@@ -685,7 +781,7 @@
     </details>
 
     <details>
-      <summary id="hashSummary">Technical Checksums (Input ROM, Patch &amp; Output ROM)</summary>
+      <summary id="hashSummary">Technical Checksums (Input ROM, Selected Patch &amp; Output ROM)</summary>
       <div class="details-body">
         <table class="data-table">
           <caption class="visually-hidden" id="hashCaption">Patch and ROM cryptographic checksums</caption>
@@ -700,193 +796,272 @@
 
 <footer class="pagefoot">
   <div class="wrap pagefoot-inner">
-    <span>Cannon Fodder · Bugfix v1.0 · 2026-12-06</span>
+    <span>Cannon Fodder · v2.0 &amp; v1.0 · 2026-12-06</span>
     <span class="foot-links">
-      <a href="cannon_fodder_bugfix.bps" download="cannon_fodder_bugfix.bps">cannon_fodder_bugfix.bps</a>
+      <a href="cannon_fodder_v2_mouse_controls.bps" download="cannon_fodder_v2_mouse_controls.bps">v2.0 .bps</a>
+      <a href="cannon_fodder_bugfix.bps" download="cannon_fodder_bugfix.bps">v1.0 .bps</a>
       <a href="README.txt">README.txt</a>
       <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>
     </span>
-    <span id="footRight">Pure-JS BPS1 + CRC32 + SHA-256 · Zero external network calls</span>
+    <span id="footRight">Pure-JS BPS1 + CRC32 + SHA-256 · Runs 100% locally in your browser</span>
   </div>
 </footer>
 
 <script>
-const META = {"version": "v1.0", "releaseDate": "2026-12-06", "bpsFile": "cannon_fodder_bugfix.bps", "bpsSize": 923, "bpsCrc": "0xC98A3C80", "bpsSha256": "f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6", "outName": "Cannon Fodder (Bugfix v1.0).j64", "inSize": 2097152, "inCrc": "0xBDA405C6", "inCrcNum": 3181643206, "inSha256": "b052e81ce9ff1baba78d6628007db787d383c43309b57415e73d192d0ecc82f6", "outSize": 2097152, "outCrc": "0x17711074", "outSha256": "b990d7a210a9921bce15210d8118ae5714f9bc1ee061b0e58da2d77c3fa64115"};
-const PATCH_B64 = "QlBTMQB//gB//oAlk/YSzGYilcp3oNKSz3ixiYX6e97T9RP65f2IPKOFH9YB3gixRTMzj/a6rYnvH1fAcw7AEdmQWY+ycu64W6ligx2lG4MsfRSuGU4WfbkisQ3V2pVI30wLq8FmOloy6G8Vnhqw71gyAz4nndvlhEsxD562FmnKFv8V4NFWTRB/yPGn6+YEZ8vWkodxO+0vWtPt3d+/p2BIVsM0Wgq79YRho3D+FjSLzgyTMtYpbhdlY7poeVMtID22Fw3VR6Pq2v+1/1FUrixqr63f2Cvqqrt/7lMpoaOw7ncaA/OwvIq4a7jPWAcMunjQVfgN0HklfrU399McNzJPMETJ3KRoGt2tSwzODhxCKXEYT/N34+vCVDMg4T0w8lLwc4VMyP9EEp0GXPi97gUyoSR54/hU+UGjXFc+tC9CSpIm77Pa+OyLQHVWtTSCbVwmCACSZamCgBNNvGAHk/nz+OwltKXqpnmXxnImxxBq9ftZufeG268XTpWof3FHenfaE/xGW6zrIXI0FO78zqtoRwVD1IHOpY4N7YyYNrmMmY75T0gOB6muuFWL5TdIfB6wwODHkT3PE8e5zEvrQBn+pYNh31E9CfWZ0HecHoaYtS6+IRLQQrwWW7U3Gzbk4ZEksDCEfsbDOZXz4uhAndvIyRQtBDyAHhQzZeVURD0yHsZM1bQ5s+kwyReKv2ymg4+37eIZhQ9i9J8yBNA5qJb8FAIRbGLRxuYyGgp8I5zmXv9CGu+mIkVPKUh9o/tjOIaxvaAlglOEvPTHQJwHhmny/khAugx/KYvdhjKiOkopX/B8+Q/IGDptbOGfGeEyaazSmpJZvIacEIrLDRvXa+MxaTTOlAhYirM+nvJZEZM/14DJsbYaVooiFKMAbTCCiQYRvHSXtU75AAYR7E51TvkABhF4KIOJcU5xTGOcgciqEFhCgHwKnoHIogskgXyCxzxNdoAMmqelNE2AhU5xlwF6gNM1PpuluQACH/6wUGcIMJYvUJSBlpY+FYi7z5nQTnUz/ENGjiiAkyu6jq75BEK5AA5QLEK5AA5QMEK5AA5QNEK5AA5QOE75AAIlgJYHgo1I5/CAl1oNmaFwB3IAdAA2EGqWEiOUrQRgClJCUkO2QW8CMp4JUriJ5Ax5lxRehI1mCDY5j4z9YAg2OQAZDITWQgxDAWhvBDY8AWi2QWwCNgEzwwAZBcaWR+wkbI3GBaS9dBBxF4A8isk=";
+const META = {"releaseDate": "2026-12-06", "inSize": 2097152, "inCrc": "0xBDA405C6", "inCrcNum": 3181643206, "inSha256": "b052e81ce9ff1baba78d6628007db787d383c43309b57415e73d192d0ecc82f6", "editions": {"v2": {"version": "v2.0", "bpsFile": "cannon_fodder_v2_mouse_controls.bps", "bpsSize": 1741, "bpsCrc": "0x620D0C7A", "bpsSha256": "e31624f3c2a34dc2e8583b7017de9a44bcd9df55f0acffcf2e23e4f5fd559703", "outName": "Cannon Fodder (v2.0 Mouse & Controls).j64", "outSize": 2097152, "outCrc": "0x7D305F9C", "outSha256": "ad71c5f1a0a9759dfa6d8ace0facbf459e6152e5026235dbb64ec000a8129da4"}, "v1": {"version": "v1.0", "bpsFile": "cannon_fodder_bugfix.bps", "bpsSize": 923, "bpsCrc": "0xC98A3C80", "bpsSha256": "f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6", "outName": "Cannon Fodder (Bugfix v1.0).j64", "outSize": 2097152, "outCrc": "0x17711074", "outSha256": "b990d7a210a9921bce15210d8118ae5714f9bc1ee061b0e58da2d77c3fa64115"}}};
+const PATCHES_B64 = {"v2": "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", "v1": "QlBTMQB//gB//oAlk/YSzGYilcp3oNKSz3ixiYX6e97T9RP65f2IPKOFH9YB3gixRTMzj/a6rYnvH1fAcw7AEdmQWY+ycu64W6ligx2lG4MsfRSuGU4WfbkisQ3V2pVI30wLq8FmOloy6G8Vnhqw71gyAz4nndvlhEsxD562FmnKFv8V4NFWTRB/yPGn6+YEZ8vWkodxO+0vWtPt3d+/p2BIVsM0Wgq79YRho3D+FjSLzgyTMtYpbhdlY7poeVMtID22Fw3VR6Pq2v+1/1FUrixqr63f2Cvqqrt/7lMpoaOw7ncaA/OwvIq4a7jPWAcMunjQVfgN0HklfrU399McNzJPMETJ3KRoGt2tSwzODhxCKXEYT/N34+vCVDMg4T0w8lLwc4VMyP9EEp0GXPi97gUyoSR54/hU+UGjXFc+tC9CSpIm77Pa+OyLQHVWtTSCbVwmCACSZamCgBNNvGAHk/nz+OwltKXqpnmXxnImxxBq9ftZufeG268XTpWof3FHenfaE/xGW6zrIXI0FO78zqtoRwVD1IHOpY4N7YyYNrmMmY75T0gOB6muuFWL5TdIfB6wwODHkT3PE8e5zEvrQBn+pYNh31E9CfWZ0HecHoaYtS6+IRLQQrwWW7U3Gzbk4ZEksDCEfsbDOZXz4uhAndvIyRQtBDyAHhQzZeVURD0yHsZM1bQ5s+kwyReKv2ymg4+37eIZhQ9i9J8yBNA5qJb8FAIRbGLRxuYyGgp8I5zmXv9CGu+mIkVPKUh9o/tjOIaxvaAlglOEvPTHQJwHhmny/khAugx/KYvdhjKiOkopX/B8+Q/IGDptbOGfGeEyaazSmpJZvIacEIrLDRvXa+MxaTTOlAhYirM+nvJZEZM/14DJsbYaVooiFKMAbTCCiQYRvHSXtU75AAYR7E51TvkABhF4KIOJcU5xTGOcgciqEFhCgHwKnoHIogskgXyCxzxNdoAMmqelNE2AhU5xlwF6gNM1PpuluQACH/6wUGcIMJYvUJSBlpY+FYi7z5nQTnUz/ENGjiiAkyu6jq75BEK5AA5QLEK5AA5QMEK5AA5QNEK5AA5QOE75AAIlgJYHgo1I5/CAl1oNmaFwB3IAdAA2EGqWEiOUrQRgClJCUkO2QW8CMp4JUriJ5Ax5lxRehI1mCDY5j4z9YAg2OQAZDITWQgxDAWhvBDY8AWi2QWwCNgEzwwAZBcaWR+wkbI3GBaS9dBBxF4A8isk="};
 
 const COPY = {
   en: {
-    docTitle: "Cannon Fodder (Atari Jaguar) — Bugfix Patch " + META.version + " Offline BPS1 Patcher",
+    docTitle: "Cannon Fodder (Atari Jaguar) — Bugfix & Mouse Patcher (v2.0 / v1.0)",
     skipLink: "Skip to main content",
-    topMeta: "BPS1 · 100% offline",
-    heroEyebrow: "Atari Jaguar (1993 Stock) · Differential BPS1 Patch",
-    heroTitle: "Cannon Fodder — Bugfix Patch " + META.version,
-    heroLead: "Fix the infamous Promotion & Memorial screen crash (Ranks 9–15) and 93C46 EEPROM save/load bugs directly in your browser. Everything runs 100% locally and offline — your ROM never leaves your computer.",
+    topMeta: "BPS1 · 100% local in browser",
+    heroEyebrow: "Atari Jaguar (1993 Stock) · Differential BPS1 Patcher",
+    heroTitle: "Cannon Fodder — Bugfix & Mouse Patcher",
+    heroLead: "Fix the infamous Rank 9–15 Promotion & Memorial crash, harden 93C46 EEPROM saves, and optionally add native Atari ST/Amiga Mouse, Precision D-Pad & Pro Controller support. Patching runs 100% locally in your browser — your ROM is never uploaded.",
     chips: [
       "Rank 9–15 Crash Fixed",
-      "93C46 EEPROM Hardened",
-      "Jools Clone Fix",
-      "2 MiB · jagcrypt -u",
-      "CRC32 + SHA-256 Verified"
+      "Port 2 ST/Amiga Mouse",
+      "Precision D-Pad + Pro Pad",
+      "93C46 EEPROM + Jools Fix",
+      "2 MiB · jagcrypt -u"
     ],
-    stepTitle: "1. Select your original 1995 Cannon Fodder ROM",
+    editionTitle: "1. Choose your edition",
+    editionLegend: "Patch edition",
+    edV2Name: "v2.0 — Bugfix + Mouse & Controls",
+    edV2Badge: "Recommended",
+    edV2Desc: "All 5 bugfixes + native Port 2 ST/Amiga Mouse (2 kHz PIT), Precision D-Pad curve & Jaguar Pro Controller support.",
+    edV1Name: "v1.0 — Bugfix Only",
+    edV1Badge: "Purist",
+    edV1Desc: "Strictly the 5 bugfixes (Rank 9–15 crash + 4 EEPROM/Jools fixes) with 100% unmodified 1995 retail controls.",
+    stepTitle: "2. Select your original 1995 Cannon Fodder ROM",
     dropTitle: "Click here or drag & drop Cannon Fodder (World).j64 (2 MB)",
     dropHint: "Expected retail dump: CRC32 " + META.inCrc + " (byte-swapped .jag & headered dumps are normalized automatically)",
     statusWait: "Waiting for your original 2 MB Cannon Fodder ROM...",
-    applyBtn: "Patch & Download " + META.outName,
-    bpsDownload: "Download .bps (" + (META.bpsSize / 1024).toFixed(1) + " KB)",
-    highlightsTitle: "What is fixed in Bugfix " + META.version,
-    cards: [
+    applyPrefix: "Patch & Download ",
+    bpsLabel: "Download {ver} .bps ({kb} KB)",
+    highlightsTitleV2: "What is included in v2.0 (Bugfix + Mouse & Controls)",
+    highlightsTitleV1: "What is fixed in v1.0 (Bugfix Only — Purist)",
+    cardsV2: [
+      {
+        title: "Native Port 2 ST / Amiga Mouse",
+        items: [
+          "~2 kHz TOM PIT quadrature sampler: zero dropped steps on fast mouse sweeps",
+          "Amiga-native 2-button controls: LMB = Walk/Click, RMB = Fire, LMB + RMB = Grenade/Rocket",
+          "Coexists simultaneously with Port 1 JagPad / Pro Controller",
+          "Plug & play on MiSTer FPGA (Mouse: JoyPort2), JagLab, BigPEmu & AtariAge ST/Amiga/PS2 adapters"
+        ]
+      },
+      {
+        title: "Precision D-Pad & Pro Controller",
+        items: [
+          "Fixes the 1995 dead frame on tap (immediate 1 px move) and harsh negw reversal overshoot",
+          "Symmetric smooth Q3 ramp capped at 6 px/frame for crisp aiming without a mouse",
+          "Pro Controller Port 1: L (key 4) = 0.5x slow precision, R (key 6) = Tactical Map in-mission",
+          "Pro Controller X / Y / Z (keys 9 / 8 / 7) = instant Squad 1 / 2 / 3 selection"
+        ]
+      },
+      {
+        title: "All 5 v1.0 Bugfixes Included",
+        items: [
+          "Promotion & Memorial Rank 9–15 crash fixed across all 5 terrains (0x0EC1B0 -> 0x0EC800)",
+          "No more Boot Hill full-chip EEPROM rewrites (64 -> 0 writes on valid revisits)",
+          "Atomic (SR=$2700), diff-only 93C46 saves (64 -> ~13 writes; other slot untouched)",
+          "'Jools clone' bug fixed (mRecruit_NextID persisted, 100% 1995 save compatible + empty-slot fix)"
+        ]
+      }
+    ],
+    cardsV1: [
       {
         title: "Promotion & Memorial Crash (Ranks 9–15)",
         items: [
           "Fixes the 1,576-byte DRAM overlap in Service_Show where background decompression overwrote Rank 9–15 badge sprites",
-          "Eliminates the Rank 9 vertical-line corruption and Rank 10–15 68000 Address Error / hard lockup (first hit around Mission 5)",
-          "Relocates all 4 screen-background pointers from 0x0EC1B0 to 0x0EC800 (40 B past rank sprites, 8 KB clear before 0x0FE1B0)",
-          "Verified across all 5 terrains (Jungle, Desert, Ice, Moor, Interior) on both LOST IN SERVICE & HEROES IN VICTORY"
+          "Eliminates Rank 9 vertical-line corruption and Rank 10–15 68000 Address Error / freeze (first hit at Mission 5)",
+          "Relocates all 4 screen-background pointers from 0x0EC1B0 to 0x0EC800 (40 B gap, 8 KB clear before 0x0FE1B0)",
+          "Verified across all 5 terrains on both LOST IN SERVICE & HEROES IN VICTORY"
         ]
       },
       {
-        title: "93C46 EEPROM Save Reliability & Anti-Wear",
+        title: "93C46 EEPROM Reliability & Anti-Wear",
         items: [
-          "Stops unconditional 64-word EEPROM rewrites on every Boot Hill visit (valid revisits now perform 0 writes; blank init 256 -> 26 writes)",
-          "Masks all 68000 interrupts (SR=$2700) around every EEPROM word write, matching the retail read path",
-          "Reads each word first and writes only changed words (single-slot save drops from 64 to ~13 writes; duplicate save = 0 writes)",
-          "Leaves the untouched save slot completely undisturbed during saves, protecting against power-loss corruption"
+          "Stops unconditional 64-word EEPROM rewrites on Boot Hill (valid visits now perform 0 writes)",
+          "Masks all 68000 interrupts (SR=$2700) per word write, matching the retail read path",
+          "Reads each word first and writes only changed words (single-slot save drops 64 -> ~13 writes)",
+          "Leaves the untouched save slot undisturbed during saves"
         ]
       },
       {
         title: "Recruit Roster & Squad Load Fixes",
         items: [
-          "Fixes the 'Jools clone' bug: saves & restores mRecruit_NextID (0x1905C6) using unused slot words + magic 'CF' (0x4346)",
-          "100% compatible with existing 1995 retail saves (reconstructs mRecruit_NextID safely when loading legacy saves without 'CF')",
-          "Fixes ghost empty squad slots on Load (restores sprite = -1 for all empty entries with recruitID < 0)",
-          "Zero gameplay, audio, or graphics changes — same 2 MiB flat cartridge, re-signed with jagcrypt -u"
+          "Fixes the 'Jools clone' bug: saves & restores mRecruit_NextID (0x1905C6) using unused slot words + magic 'CF'",
+          "100% compatible with existing 1995 retail saves (reconstructs mRecruit_NextID safely)",
+          "Fixes ghost empty squad slots on Load (restores sprite = -1 for recruitID < 0)",
+          "100% unmodified retail controls · same 2 MiB cartridge signed with jagcrypt -u"
         ]
       }
     ],
-    infoTitle: "Root Causes, Verification & Checksums",
-    techSummary: "Technical Breakdown of the 5 Fixes (68000 / RNC1 / 93C46)",
+    infoTitle: "Controls, Technical Notes & Checksums",
+    ctrlSummary: "v2.0 Mouse, Pro Controller & Pause Hotkeys Guide",
+    ctrlLines: [
+      "Port 2 Mouse (ST / PS2 / Amiga): LMB = Walk / Click · RMB = Fire Gun · LMB + RMB simultaneously = Throw Grenade / Fire Rocket (works alongside Port 1 JagPad/Pro Controller).",
+      "MiSTer FPGA setup: open OSD -> Mouse: JoyPort2 and use any USB mouse. (If Y feels inverted on MiSTer's ps2_mouse module, press PAUSE then # once to toggle Y-Invert.)",
+      "JagLab / BigPEmu setup: set Port 2 device to Atari ST Mouse (or Amiga Mouse).",
+      "In-Pause Mouse Hotkeys (while Pause menu is open): press * (STAR) to toggle 1x / 2x mouse sensitivity · press # (HASH) to cycle wiring/Y mode (0 = ST standard, 1 = ST Y-Inverted / Dedicated Amiga adapter, 2 = Amiga mouse on ST adapter, 3 = Amiga-on-ST Y-Inverted).",
+      "Port 1 Jaguar Pro Controller (also works via keypad digits): L (4) = hold for 0.5x slow precision cursor · R (6) = Tactical Map in-mission · X (9) = Squad 1 · Y (8) = Squad 2 · Z (7) = Squad 3."
+    ],
+    techSummary: "Technical Breakdown (68000 / RNC1 / 93C46 / TOM PIT 2 kHz)",
     techLines: [
-      "Fix 1 — Service_Show buffer relocation (8 bytes): DRAM 0x040210, 0x05F39C, 0x05F426, 0x05F79C changed from 0x000EC1B0 to 0x000EC800 so the 64,048-byte background unpack no longer corrupts Ranks 9–15 (0x0EC1A0..0x0EC7D8). All ~90 RNC1 unpacks across the executable were audited.",
-      "Fix 2 — Boot Hill no-op rewrite removal (4 bytes): DRAM 0x02257A (jsr %pc@(0x0224EA)) replaced with nop; nop so valid EEPROMs are not rewritten on every Boot Hill entry.",
-      "Fix 3 — Atomic diff-only EEPROM writer (DRAM 0x0224EA -> 0x061178): clears stale 0x0E4AF2, masks SR=$2700 per word, compares against 0x021FFE readback, and only calls 0x021F96 when the word differs.",
-      "Fix 4 — Recruit counter save/load (DRAM 0x0221BE -> 0x0611BC & 0x0224E2 -> 0x0611EC): stores 0x4346 ('CF') at 0x0E5000 and mRecruit_NextID at 0x0E5004, clears padding 0x0E502C..0x0E503B, and preserves the exact retail checksum (0x022580). Legacy 1995 saves reconstruct min(360, max(Home_dead + alive, max_active_id + 1)).",
-      "Fix 5 — Empty squad slot cleanup (in patch_load_hook): executes original clrw 0x0019059C and sets %a0@(4) = -1 whenever recruitID (%a0@) < 0. Total 68000 payload is 224 bytes at DRAM 0x061176 (ROM 0x1F1176..0x1F1255), replacing unused Amiga floppy-format joke strings."
+      "v1.0 Fix 1 — Service_Show buffer relocation (8 B): DRAM 0x040210, 0x05F39C, 0x05F426, 0x05F79C moved 0x000EC1B0 -> 0x000EC800.",
+      "v1.0 Fixes 2–5 — EEPROM & Roster (224 B at DRAM 0x061176): removes Boot Hill rewrite (0x02257A -> nop; nop), hooks atomic diff-only writer (0x0224EA), persists mRecruit_NextID with magic 'CF' (0x0221BE) and restores/reconstructs it + fixes empty sprite=-1 (0x0224E2).",
+      "v2.0 D-Pad Precision (in-place at 0x042E3E..0x043005): replaces sluggish +4/>>3/negw ramp with symmetric Q3 curve starting immediately at +-8 (+-1 px frame 1), clean reset on reversal, capped at +-48 (+-6 px/frame), plus 0.5x precision hold via Pro L (0xE5130 bit 18).",
+      "v2.0 2 kHz TOM PIT Mouse Driver (680 B in verified zero-padded ROM cave 0x995000 + 16 B DRAM state at 0x061254): PIT0=99, PIT1=132 (~1,999.3 Hz) installed via 0x03BA6A -> vector 0x100; decodes $F14000[15:12] via 4x4 Gray table and latches $F14002[3:2] LMB/RMB with mutual-exclusion guard around ReadJoypads (0x03BE18) and SR=$2700 around EEPROM.",
+      "v2.0 Pro Controller & Hotkeys (hooked at dead Port 2 scan 0x03BF48): maps Pro X/Y/Z/R from raw 0xE5130 into 0xE5118 without disturbing Boot Hill cheat-code digit input (0x5BCDC)."
     ],
     compatSummary: "Verification Status & Hardware Compatibility",
     compatLines: [
-      "Verified in JagLab (--stock --strict --bios boot.rom): all 5 terrains (Jungle, Desert, Ice, Moor, Interior) complete LOST IN SERVICE (KIA Ranks 10 & 15) and HEROES IN VICTORY (Ranks 9, 10, 12, 14 -> 15) with 0 68000 Address Errors, 0 strict HWBugs.pdf errata hits, and 0 audio underruns.",
-      "Automated 7-point EEPROM & Save/Load suite passed 100% in JagLab: blank init (256 -> 26 writes), valid Boot Hill revisit (64 -> 0 writes), single-slot save (64 -> 13 writes, slot 1 untouched, IPL=7), duplicate save (0 writes), recruit roster continuity (next recruit ID 15 instead of cloning JOOLS), legacy 1995 save compatibility, and post-load Desert Service_Show.",
+      "Verified in JagLab (--stock --strict --bios boot.rom): both v1.0 and v2.0 pass all 5 terrains on LOST IN SERVICE & HEROES IN VICTORY (Ranks 9–15) and all 7 EEPROM/Jools/legacy-1995 checks with 0 68000 exceptions, 0 strict HWBugs.pdf errata hits, and 0 audio underruns.",
+      "v2.0 verified with a real Port 2 quadrature hardware-in-the-loop test against libjaglab_core: TOM PIT measured at ~1,987 Hz; 7/7 pixel-exact mouse tests passed (ST slow/fast sweeps +54,-36 with 0 dropped steps, LMB/RMB/LMB+RMB chord, Y-Invert, 2x sensitivity, and Amiga-on-ST adapter), plus Frame-1 D-Pad +1 px, zero-overshoot reversal, Pro Controller L/R/X/Y/Z, and Pause */# hotkeys.",
       "Built strictly for Stock 1993 Atari Jaguar hardware (26.59 MHz, 2 MB DRAM, 2 MiB flat cartridge) and signed with Atari SDK jagcrypt -u (Universal Header).",
-      "Pending real-hardware confirmation: this build has not yet been tested by the author on a physical DE10-Nano MiSTer FPGA (with retail Jaguar boot.rom RSA signature check and physical 93C46 EEPROM) or on an original 1993 Atari Jaguar console / GameDrive / Skunkboard. Real-hardware test reports are very welcome!"
+      "Pending real-hardware confirmation: neither v1.0 nor v2.0 has yet been tested by the author on a physical DE10-Nano MiSTer FPGA (with retail boot.rom RSA signature check, USB mouse on JoyPort2, and physical 93C46 EEPROM) or on a 1993 Atari Jaguar / GameDrive / Skunkboard. Real-hardware reports are very welcome!"
     ],
-    hashSummary: "Technical Checksums (Input ROM, Patch & Output ROM)",
+    hashSummary: "Technical Checksums (Input ROM, Selected Patch & Output ROM)",
     hashCaption: "Patch and ROM cryptographic checksums",
-    hashRows: [
-      ["Input ROM", "Cannon Fodder (World).j64 (2,097,152 B · CRC32 " + META.inCrc + ")"],
-      ["Input SHA-256", META.inSha256],
-      ["BPS Patch", META.bpsFile + " (" + META.bpsSize.toLocaleString("en-US") + " B · CRC32 " + META.bpsCrc + ")"],
-      ["Patch SHA-256", META.bpsSha256],
-      ["Output ROM", META.outName + " (2,097,152 B · CRC32 " + META.outCrc + ")"],
-      ["Output SHA-256", META.outSha256]
-    ],
-    legal: "Legal notice: This patch contains only differential BPS1 instructions and original clean-room bugfix code. No copyrighted ROM data or assets from Sensible Software, The Dome, Virgin Interactive, or Atari are distributed; you must supply your own legal dump of Cannon Fodder (1995).",
-    footRight: "Pure-JS BPS1 + CRC32 + SHA-256 · Zero external network calls",
+    hashLabels: ["Input ROM", "Input SHA-256", "Selected BPS Patch", "Patch SHA-256", "Output ROM", "Output SHA-256"],
+    legal: "Legal notice: These patches contain only differential BPS1 instructions and original clean-room 68000 code. No copyrighted ROM data or assets from Sensible Software, The Dome, Virgin Interactive, or Atari are distributed; you must supply your own legal dump of Cannon Fodder (1995).",
+    footRight: "Pure-JS BPS1 + CRC32 + SHA-256 · Runs 100% locally in your browser",
     normExact: "Exact Big-Endian retail dump (CRC32 " + META.inCrc + ")",
     normSwap: "16-bit byte-swapped dump detected and normalized automatically (" + META.inCrc + ")",
     normHdr: "Headered dump detected ({n} B header stripped automatically -> " + META.inCrc + ")",
     normHdrSwap: "Headered + byte-swapped dump detected ({n} B header stripped & normalized -> " + META.inCrc + ")",
     romOk: "[OK] Original ROM verified\n  File   : {name} ({size} bytes)\n  Status : {note}\n  CRC32  : {crc} (VALID)\n  SHA-256: {sha}",
     romErr: "[ERROR] This file does not match Cannon Fodder (World).j64 (2 MB)\n  File   : {name} ({size} bytes)\n  CRC32  : {crc} (expected " + META.inCrc + ")",
-    patchOk: "[OK] Patch applied and cryptographically verified in {ms} ms!\n  Output : {out} ({size} bytes)\n  CRC32  : {crc} (MATCH)\n  SHA-256: {sha} (MATCH)",
+    patchOk: "[OK] {ver} patch applied and cryptographically verified in {ms} ms!\n  Output : {out} ({size} bytes)\n  CRC32  : {crc} (MATCH)\n  SHA-256: {sha} (MATCH)",
     patchErr: "[ERROR] Patch failed: {msg}"
   },
   es: {
-    docTitle: "Cannon Fodder (Atari Jaguar) — Parcheador Offline BPS1 Bugfix " + META.version,
+    docTitle: "Cannon Fodder (Atari Jaguar) — Parcheador Bugfix y Mouse (v2.0 / v1.0)",
     skipLink: "Ir al contenido principal",
-    topMeta: "BPS1 · 100% offline",
-    heroEyebrow: "Atari Jaguar (Stock 1993) · Parche diferencial BPS1",
-    heroTitle: "Cannon Fodder — Parche Bugfix " + META.version,
-    heroLead: "Corrige el conocido cuelgue en las pantallas de Ascensos y Caídos (Rangos 9–15) y los fallos de guardado/carga en EEPROM 93C46 directamente en tu navegador. Todo corre 100% en local y sin conexión: tu ROM nunca sale de tu equipo.",
+    topMeta: "BPS1 · 100% local en navegador",
+    heroEyebrow: "Atari Jaguar (Stock 1993) · Parcheador diferencial BPS1",
+    heroTitle: "Cannon Fodder — Parcheador Bugfix y Mouse",
+    heroLead: "Corrige el cuelgue de Ascensos y Caídos (Rangos 9–15), protege la EEPROM 93C46 y opcionalmente añade soporte nativo de Mouse Atari ST/Amiga, D-Pad de precisión y Pro Controller. El parcheo corre 100% en local dentro de tu navegador: tu ROM nunca se sube a ningún servidor.",
     chips: [
       "Crash Rangos 9–15 corregido",
-      "EEPROM 93C46 protegida",
-      "Sin clones de Jools",
-      "2 MiB · jagcrypt -u",
-      "Verificado CRC32 + SHA-256"
+      "Mouse ST/Amiga Puerto 2",
+      "D-Pad Preciso + Pro Pad",
+      "EEPROM 93C46 + Fix Jools",
+      "2 MiB · jagcrypt -u"
     ],
-    stepTitle: "1. Selecciona tu ROM original de Cannon Fodder (1995)",
+    editionTitle: "1. Elige la edición del parche",
+    editionLegend: "Edición del parche",
+    edV2Name: "v2.0 — Bugfix + Mouse y Controles",
+    edV2Badge: "Recomendada",
+    edV2Desc: "Los 5 bugfixes + Mouse ST/Amiga en Puerto 2 (PIT 2 kHz), curva D-Pad de precisión y soporte Jaguar Pro Controller.",
+    edV1Name: "v1.0 — Solo Bugfixes",
+    edV1Badge: "Purista",
+    edV1Desc: "Estrictamente las 5 correcciones (crash Rangos 9–15 + 4 fixes EEPROM/Jools) con los controles originales de 1995 sin cambios.",
+    stepTitle: "2. Selecciona tu ROM original de Cannon Fodder (1995)",
     dropTitle: "Haz clic aquí o arrastra Cannon Fodder (World).j64 (2 MB)",
     dropHint: "Volcado retail esperado: CRC32 " + META.inCrc + " (acepta y normaliza automáticamente volcados .jag byte-swapped o con cabecera)",
     statusWait: "Esperando tu ROM original de 2 MB de Cannon Fodder...",
-    applyBtn: "Parchear y Descargar " + META.outName,
-    bpsDownload: "Descargar .bps (" + (META.bpsSize / 1024).toFixed(1) + " KB)",
-    highlightsTitle: "Qué corrige Bugfix " + META.version,
-    cards: [
+    applyPrefix: "Parchear y Descargar ",
+    bpsLabel: "Descargar {ver} .bps ({kb} KB)",
+    highlightsTitleV2: "Qué incluye v2.0 (Bugfix + Mouse y Controles)",
+    highlightsTitleV1: "Qué corrige v1.0 (Solo Bugfixes — Purista)",
+    cardsV2: [
+      {
+        title: "Mouse Nativo Atari ST / Amiga (Puerto 2)",
+        items: [
+          "Muestreo de cuadratura por TOM PIT a ~2 kHz: cero pasos perdidos incluso en barridos rápidos",
+          "Controles nativos de 2 botones estilo Amiga: Izq = Caminar/Clic, Der = Disparar, Izq + Der = Granada/Bazooka",
+          "Convive simultáneamente con el JagPad / Pro Controller en Puerto 1",
+          "Plug & play en MiSTer FPGA (Mouse: JoyPort2), JagLab, BigPEmu y adaptadores ST/Amiga/PS2 de AtariAge"
+        ]
+      },
+      {
+        title: "D-Pad de Precisión y Pro Controller",
+        items: [
+          "Elimina el frame muerto al tocar el D-Pad (1 px inmediato) y el rebote brusco (negw) al invertir dirección",
+          "Curva simétrica suave hasta 6 px/frame para apuntar con precisión incluso sin mouse",
+          "Pro Controller Puerto 1: L (tecla 4) = cursor lento 0,5x de precisión, R (tecla 6) = Mapa táctico en misión",
+          "Pro Controller X / Y / Z (teclas 9 / 8 / 7) = selección directa de Escuadrón 1 / 2 / 3"
+        ]
+      },
+      {
+        title: "Incluye los 5 Bugfixes de v1.0",
+        items: [
+          "Crash en Ascensos y Caídos (Rangos 9–15) corregido en los 5 terrenos (0x0EC1B0 -> 0x0EC800)",
+          "Fin de reescrituras completas de EEPROM al entrar a Boot Hill (64 -> 0 escrituras)",
+          "Guardado atómico (SR=$2700) y diferencial en EEPROM 93C46 (64 -> ~13 escrituras; otro slot intacto)",
+          "Bug de 'clones de Jools' corregido (100% compatible con partidas de 1995 + huecos vacíos corregidos)"
+        ]
+      }
+    ],
+    cardsV1: [
       {
         title: "Cuelgue en Ascensos y Caídos (Rangos 9–15)",
         items: [
-          "Corrige el solapamiento de 1.576 bytes en DRAM dentro de Service_Show donde el fondo descomprimido sobrescribía las insignias de Rango 9–15",
-          "Elimina las líneas verticales corruptas en Rango 9 y el Address Error 68000 / congelamiento permanente en Rangos 10–15 (aparecía desde Misión 5)",
-          "Reubica las 4 referencias del búfer de fondo de 0x0EC1B0 a 0x0EC800 (40 B tras el banco de rangos y 8 KB libres antes de 0x0FE1B0)",
-          "Verificado en los 5 terrenos (Jungla, Desierto, Hielo, Páramo, Interior) tanto en LOST IN SERVICE como en HEROES IN VICTORY"
+          "Corrige el solapamiento de 1.576 bytes en DRAM dentro de Service_Show sobre las insignias de Rango 9–15",
+          "Elimina las líneas corruptas en Rango 9 y el Address Error 68000 / freeze en Rangos 10–15 (desde Misión 5)",
+          "Reubica las 4 referencias del búfer de fondo de 0x0EC1B0 a 0x0EC800",
+          "Verificado en los 5 terrenos tanto en LOST IN SERVICE como en HEROES IN VICTORY"
         ]
       },
       {
         title: "Fiabilidad y Desgaste de EEPROM 93C46",
         items: [
-          "Elimina la reescritura incondicional de 64 palabras al entrar a Boot Hill (visitas válidas pasan a 0 escrituras; inicio en blanco 256 -> 26)",
-          "Enmascara todas las interrupciones 68000 (SR=$2700) en cada palabra escrita, igualando a la ruta de lectura retail",
-          "Lee cada palabra antes y solo escribe las modificadas (guardar 1 slot baja de 64 a ~13 escrituras; guardado repetido = 0 escrituras)",
-          "Deja intacto el otro slot al guardar, protegiéndolo ante cortes de energía"
+          "Elimina la reescritura incondicional de 64 palabras en Boot Hill (visitas válidas = 0 escrituras)",
+          "Enmascara interrupciones 68000 (SR=$2700) en cada palabra escrita",
+          "Lee cada palabra antes y solo escribe las modificadas (guardar 1 slot baja de 64 a ~13 escrituras)",
+          "Deja el otro slot de guardado completamente intacto"
         ]
       },
       {
         title: "Lista de Reclutas y Carga de Escuadrón",
         items: [
-          "Corrige el bug de 'clones de Jools': guarda y restaura mRecruit_NextID (0x1905C6) en palabras libres del slot con firma 'CF' (0x4346)",
-          "100% compatible con partidas guardadas de 1995 (reconstruye mRecruit_NextID de forma segura si la partida no tiene firma 'CF')",
-          "Corrige huecos vacíos del escuadrón al cargar (restaura sprite = -1 en entradas vacías con recruitID < 0)",
-          "Cero cambios en jugabilidad, gráficos o audio: mismo cartucho plano de 2 MiB, firmado con jagcrypt -u"
+          "Corrige el bug de 'clones de Jools': guarda y restaura mRecruit_NextID (0x1905C6) con firma 'CF'",
+          "100% compatible con partidas guardadas de 1995",
+          "Corrige huecos vacíos del escuadrón al cargar (sprite = -1)",
+          "Controles originales de 1995 sin cambios · mismo cartucho de 2 MiB firmado con jagcrypt -u"
         ]
       }
     ],
-    infoTitle: "Causas raíz, Verificación y Checksums",
-    techSummary: "Detalle técnico de las 5 correcciones (68000 / RNC1 / 93C46)",
+    infoTitle: "Controles, Detalles Técnicos y Checksums",
+    ctrlSummary: "Guía de Mouse v2.0, Pro Controller y Atajos en Pausa",
+    ctrlLines: [
+      "Mouse en Puerto 2 (ST / PS2 / Amiga): Botón Izquierdo = Caminar / Clic · Botón Derecho = Disparar · Izquierdo + Derecho juntos = Granada / Bazooka (funciona a la vez que el mando en Puerto 1).",
+      "En MiSTer FPGA: abre OSD -> Mouse: JoyPort2 y usa cualquier mouse USB. (Si notas el eje Y invertido en el módulo ps2_mouse de MiSTer, pulsa PAUSE y luego # una vez para invertir Y.)",
+      "En JagLab / BigPEmu: selecciona Atari ST Mouse (o Amiga Mouse) en Puerto 2.",
+      "Atajos de mouse en Pausa (con menú de pausa abierto): pulsa * (ASTERISCO) para alternar sensibilidad 1x / 2x · pulsa # (NUMERAL) para ciclar modo/eje Y (0 = ST estándar, 1 = ST Y-Invertido / adaptador Amiga dedicado, 2 = Mouse Amiga en adaptador ST, 3 = Amiga-en-ST Y-Invertido).",
+      "Jaguar Pro Controller en Puerto 1 (también funciona con el teclado numérico): L (4) = mantener para cursor lento 0,5x · R (6) = Mapa táctico en misión · X (9) = Escuadrón 1 · Y (8) = Escuadrón 2 · Z (7) = Escuadrón 3."
+    ],
+    techSummary: "Detalle técnico (68000 / RNC1 / 93C46 / TOM PIT 2 kHz)",
     techLines: [
-      "Fix 1 — Reubicación de búfer en Service_Show (8 bytes): DRAM 0x040210, 0x05F39C, 0x05F426 y 0x05F79C cambian de 0x000EC1B0 a 0x000EC800 para que el fondo de 64.048 bytes no sobrescriba Rangos 9–15 (0x0EC1A0..0x0EC7D8). Se auditaron las ~90 descompresiones RNC1 del ejecutable.",
-      "Fix 2 — Fin de reescritura incondicional en Boot Hill (4 bytes): DRAM 0x02257A (jsr %pc@(0x0224EA)) se reemplaza por nop; nop para no reescribir EEPROM válidas en cada visita.",
-      "Fix 3 — Escritor EEPROM atómico y diferencial (DRAM 0x0224EA -> 0x061178): limpia el flag 0x0E4AF2, enmascara SR=$2700 por palabra, compara contra lectura 0x021FFE y solo llama a 0x021F96 si cambió el valor.",
-      "Fix 4 — Persistencia de reclutas (DRAM 0x0221BE -> 0x0611BC y 0x0224E2 -> 0x0611EC): guarda 0x4346 ('CF') en 0x0E5000 y mRecruit_NextID en 0x0E5004, limpia relleno 0x0E502C..0x0E503B y usa el checksum retail exacto (0x022580). Partidas de 1995 reconstruyen min(360, max(Home_dead + vivos, max_id + 1)).",
-      "Fix 5 — Limpieza de huecos vacíos (en patch_load_hook): ejecuta el clrw 0x0019059C original y escribe -1 en %a0@(4) cuando recruitID (%a0@) < 0. El código añadido ocupa 224 bytes en DRAM 0x061176 (ROM 0x1F1176..0x1F1255), sustituyendo cadenas de broma de disquete Amiga sin uso."
+      "v1.0 Fix 1 — Reubicación en Service_Show (8 B): DRAM 0x040210, 0x05F39C, 0x05F426 y 0x05F79C de 0x000EC1B0 a 0x000EC800.",
+      "v1.0 Fixes 2–5 — EEPROM y Reclutas (224 B en DRAM 0x061176): elimina reescritura en Boot Hill (0x02257A), escritor atómico diferencial (0x0224EA), persistencia de mRecruit_NextID con firma 'CF' (0x0221BE) y restauración/compatibilidad 1995 + sprite=-1 (0x0224E2).",
+      "v2.0 D-Pad de precisión (in-place en 0x042E3E..0x043005): reemplaza la rampa +4/>>3/negw por curva Q3 simétrica (+-1 px inmediato en frame 1, reinicio limpio al invertir dirección, tope +-6 px/frame) más freno 0,5x con Pro L.",
+      "v2.0 Driver Mouse TOM PIT a 2 kHz (680 B en cueva limpia de ceros ROM 0x995000 + 16 B estado en DRAM 0x061254): PIT0=99, PIT1=132 (~1.999,3 Hz) instalado desde 0x03BA6A en vector 0x100; decodifica $F14000[15:12] con tabla Gray 4x4 y latch de botones $F14002[3:2], con exclusión mutua sobre ReadJoypads y SR=$2700 en EEPROM.",
+      "v2.0 Pro Controller y Atajos (en escaneo muerto de Puerto 2 en 0x03BF48): mapea Pro X/Y/Z/R desde 0xE5130 hacia 0xE5118 sin afectar los códigos numéricos de Boot Hill (0x5BCDC)."
     ],
     compatSummary: "Estado de verificación y compatibilidad",
     compatLines: [
-      "Verificado en JagLab (--stock --strict --bios boot.rom): los 5 terrenos (Jungla, Desierto, Hielo, Páramo, Interior) completan LOST IN SERVICE (caídos Rangos 10 y 15) y HEROES IN VICTORY (Rangos 9, 10, 12, 14 -> 15) con 0 Address Errors 68000, 0 alertas HWBugs.pdf y 0 cortes de audio.",
-      "Batería automatizada de 7 pruebas de EEPROM y carga/guardado aprobada al 100% en JagLab: inicio en blanco (256 -> 26 escrituras), revisita válida (64 -> 0), guardado de 1 slot (64 -> 13, slot 1 intacto, IPL=7), guardado duplicado (0), continuidad de reclutas (siguiente ID 15 sin clonar a JOOLS), carga de partidas de 1995 y Service_Show tras cargar.",
-      "Diseñado estrictamente para silicio Atari Jaguar Stock 1993 (26,59 MHz, 2 MB DRAM, cartucho plano de 2 MiB) y firmado con Atari SDK jagcrypt -u (Universal Header).",
-      "Pendiente de confirmación en hardware real: esta versión aún no ha sido probada por el autor en una DE10-Nano MiSTer FPGA física (con verificación RSA de boot.rom retail y EEPROM 93C46 física) ni en una consola Atari Jaguar de 1993 / GameDrive / Skunkboard. ¡Los reportes en hardware real son muy bienvenidos!"
+      "Verificado en JagLab (--stock --strict --bios boot.rom): tanto v1.0 como v2.0 aprueban los 5 terrenos en LOST IN SERVICE y HEROES IN VICTORY (Rangos 9–15) y las 7 pruebas de EEPROM/Jools/1995 con 0 excepciones 68000, 0 alertas HWBugs.pdf y 0 cortes de audio.",
+      "v2.0 verificado con test real de cuadratura en Puerto 2 contra libjaglab_core: TOM PIT medido a ~1.987 Hz; 7/7 pruebas de mouse exactas al píxel (barridos lentos y rápidos +54,-36 sin pérdida de pasos, LMB/RMB/LMB+RMB, Y-Invert, 2x y Amiga-en-ST), además de D-Pad frame 1 +1 px, inversión sin rebote, Pro Controller L/R/X/Y/Z y atajos */# en Pausa.",
+      "Diseñado estrictamente para Atari Jaguar Stock 1993 (26,59 MHz, 2 MB DRAM, cartucho plano de 2 MiB) y firmado con Atari SDK jagcrypt -u (Universal Header).",
+      "Pendiente de confirmación en hardware real: ni v1.0 ni v2.0 han sido probadas aún por el autor en una DE10-Nano MiSTer FPGA física (verificación RSA de boot.rom retail, mouse USB en JoyPort2 y EEPROM 93C46 física) ni en una consola Atari Jaguar 1993 / GameDrive / Skunkboard. ¡Los reportes en hardware real son muy bienvenidos!"
     ],
-    hashSummary: "Checksums técnicos (ROM original, Parche y ROM final)",
+    hashSummary: "Checksums técnicos (ROM original, Parche seleccionado y ROM final)",
     hashCaption: "Checksums criptográficos del parche y las ROMs",
-    hashRows: [
-      ["ROM de entrada", "Cannon Fodder (World).j64 (2.097.152 B · CRC32 " + META.inCrc + ")"],
-      ["SHA-256 entrada", META.inSha256],
-      ["Parche BPS", META.bpsFile + " (" + META.bpsSize.toLocaleString("es-ES") + " B · CRC32 " + META.bpsCrc + ")"],
-      ["SHA-256 parche", META.bpsSha256],
-      ["ROM de salida", META.outName + " (2.097.152 B · CRC32 " + META.outCrc + ")"],
-      ["SHA-256 salida", META.outSha256]
-    ],
-    legal: "Aviso legal: Este parche contiene únicamente instrucciones diferenciales BPS1 y código original de corrección clean-room. No se redistribuyen recursos con derechos de autor de Sensible Software, The Dome, Virgin Interactive o Atari; debes aportar tu propio volcado legal de Cannon Fodder (1995).",
-    footRight: "BPS1 + CRC32 + SHA-256 en JS puro · Cero llamadas de red",
+    hashLabels: ["ROM de entrada", "SHA-256 entrada", "Parche BPS seleccionado", "SHA-256 parche", "ROM de salida", "SHA-256 salida"],
+    legal: "Aviso legal: Estos parches contienen únicamente instrucciones diferenciales BPS1 y código 68000 original clean-room. No se redistribuyen recursos con derechos de autor de Sensible Software, The Dome, Virgin Interactive o Atari; debes aportar tu propio volcado legal de Cannon Fodder (1995).",
+    footRight: "BPS1 + CRC32 + SHA-256 en JS puro · Corre 100% local en tu navegador",
     normExact: "Volcado retail Big-Endian exacto (CRC32 " + META.inCrc + ")",
     normSwap: "Volcado byte-swapped de 16 bits detectado y normalizado automáticamente (" + META.inCrc + ")",
     normHdr: "Volcado con cabecera detectado (cabecera de {n} B eliminada automáticamente -> " + META.inCrc + ")",
     normHdrSwap: "Volcado con cabecera + byte-swap detectado (cabecera de {n} B eliminada y normalizada -> " + META.inCrc + ")",
     romOk: "[OK] ROM original verificada correctamente\n  Archivo : {name} ({size} bytes)\n  Estado  : {note}\n  CRC32   : {crc} (VÁLIDO)\n  SHA-256 : {sha}",
     romErr: "[ERROR] Este archivo no coincide con Cannon Fodder (World).j64 (2 MB)\n  Archivo : {name} ({size} bytes)\n  CRC32   : {crc} (se esperaba " + META.inCrc + ")",
-    patchOk: "[OK] ¡Parche aplicado y verificado criptográficamente en {ms} ms!\n  Salida  : {out} ({size} bytes)\n  CRC32   : {crc} (VERIFICADO)\n  SHA-256 : {sha} (VERIFICADO)",
+    patchOk: "[OK] ¡Parche {ver} aplicado y verificado criptográficamente en {ms} ms!\n  Salida  : {out} ({size} bytes)\n  CRC32   : {crc} (VERIFICADO)\n  SHA-256 : {sha} (VERIFICADO)",
     patchErr: "[ERROR] No se pudo aplicar el parche: {msg}"
   }
 };
@@ -1078,6 +1253,7 @@ function fmt(template, vars) {
 }
 
 let currentLang = "en";
+let currentEdition = "v2";
 let loadedState = null;
 
 const el = (id) => document.getElementById(id);
@@ -1092,40 +1268,20 @@ function renderList(container, lines) {
   container.replaceChildren(ul);
 }
 
-function renderLanguage(lang) {
-  currentLang = lang;
-  const c = COPY[lang];
-  document.documentElement.lang = lang;
-  document.title = c.docTitle;
-  el("skipLink").textContent = c.skipLink;
-  el("btnEn").setAttribute("aria-pressed", String(lang === "en"));
-  el("btnEs").setAttribute("aria-pressed", String(lang === "es"));
-  el("topMeta").textContent = c.topMeta;
-  el("heroEyebrow").textContent = c.heroEyebrow;
-  el("main-content").textContent = c.heroTitle;
-  el("heroLead").textContent = c.heroLead;
-  el("stepTitle").textContent = c.stepTitle;
-  el("dropTitle").textContent = c.dropTitle;
-  el("dropHint").textContent = c.dropHint;
-  el("applyBtn").textContent = c.applyBtn;
-  el("bpsDownload").textContent = c.bpsDownload;
-  el("highlightsTitle").textContent = c.highlightsTitle;
-  el("infoTitle").textContent = c.infoTitle;
-  el("techSummary").textContent = c.techSummary;
-  el("compatSummary").textContent = c.compatSummary;
-  el("hashSummary").textContent = c.hashSummary;
-  el("hashCaption").textContent = c.hashCaption;
-  el("legalNote").textContent = c.legal;
-  el("footRight").textContent = c.footRight;
+function renderEditionUI() {
+  const c = COPY[currentLang];
+  const ed = META.editions[currentEdition];
+  const loc = currentLang === "es" ? "es-ES" : "en-US";
 
-  const chipNodes = c.chips.map((txt) => {
-    const li = document.createElement("li");
-    li.textContent = txt;
-    return li;
-  });
-  el("heroChips").replaceChildren(...chipNodes);
+  el("applyBtn").textContent = c.applyPrefix + ed.outName;
+  const dl = el("bpsDownload");
+  dl.href = ed.bpsFile;
+  dl.download = ed.bpsFile;
+  dl.textContent = fmt(c.bpsLabel, { ver: ed.version, kb: (ed.bpsSize / 1024).toFixed(1) });
 
-  const cardNodes = c.cards.map((card) => {
+  el("highlightsTitle").textContent = currentEdition === "v2" ? c.highlightsTitleV2 : c.highlightsTitleV1;
+  const cards = currentEdition === "v2" ? c.cardsV2 : c.cardsV1;
+  const cardNodes = cards.map((card) => {
     const art = document.createElement("article");
     art.className = "card";
     const h3 = document.createElement("h3");
@@ -1141,21 +1297,70 @@ function renderLanguage(lang) {
   });
   el("highlightsGrid").replaceChildren(...cardNodes);
 
-  renderList(el("techBody"), c.techLines);
-  renderList(el("compatBody"), c.compatLines);
-
-  const rowNodes = c.hashRows.map(([label, value]) => {
+  const vals = [
+    "Cannon Fodder (World).j64 (" + META.inSize.toLocaleString(loc) + " B · CRC32 " + META.inCrc + ")",
+    META.inSha256,
+    ed.bpsFile + " (" + ed.bpsSize.toLocaleString(loc) + " B · CRC32 " + ed.bpsCrc + ")",
+    ed.bpsSha256,
+    ed.outName + " (" + ed.outSize.toLocaleString(loc) + " B · CRC32 " + ed.outCrc + ")",
+    ed.outSha256
+  ];
+  const rowNodes = c.hashLabels.map((label, i) => {
     const tr = document.createElement("tr");
     const th = document.createElement("th");
     th.scope = "row";
     th.textContent = label;
     const td = document.createElement("td");
-    td.textContent = value;
+    td.textContent = vals[i];
     tr.append(th, td);
     return tr;
   });
   el("hashTableBody").replaceChildren(...rowNodes);
+}
 
+function renderLanguage(lang) {
+  currentLang = lang;
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.title = c.docTitle;
+  el("skipLink").textContent = c.skipLink;
+  el("btnEn").setAttribute("aria-pressed", String(lang === "en"));
+  el("btnEs").setAttribute("aria-pressed", String(lang === "es"));
+  el("topMeta").textContent = c.topMeta;
+  el("heroEyebrow").textContent = c.heroEyebrow;
+  el("main-content").textContent = c.heroTitle;
+  el("heroLead").textContent = c.heroLead;
+  el("editionTitle").textContent = c.editionTitle;
+  el("editionLegend").textContent = c.editionLegend;
+  el("edV2Name").textContent = c.edV2Name;
+  el("edV2Badge").textContent = c.edV2Badge;
+  el("edV2Desc").textContent = c.edV2Desc;
+  el("edV1Name").textContent = c.edV1Name;
+  el("edV1Badge").textContent = c.edV1Badge;
+  el("edV1Desc").textContent = c.edV1Desc;
+  el("stepTitle").textContent = c.stepTitle;
+  el("dropTitle").textContent = c.dropTitle;
+  el("dropHint").textContent = c.dropHint;
+  el("infoTitle").textContent = c.infoTitle;
+  el("ctrlSummary").textContent = c.ctrlSummary;
+  el("techSummary").textContent = c.techSummary;
+  el("compatSummary").textContent = c.compatSummary;
+  el("hashSummary").textContent = c.hashSummary;
+  el("hashCaption").textContent = c.hashCaption;
+  el("legalNote").textContent = c.legal;
+  el("footRight").textContent = c.footRight;
+
+  const chipNodes = c.chips.map((txt) => {
+    const li = document.createElement("li");
+    li.textContent = txt;
+    return li;
+  });
+  el("heroChips").replaceChildren(...chipNodes);
+
+  renderList(el("ctrlBody"), c.ctrlLines);
+  renderList(el("techBody"), c.techLines);
+  renderList(el("compatBody"), c.compatLines);
+  renderEditionUI();
   renderStatus();
 }
 
@@ -1211,6 +1416,16 @@ async function handleFile(file) {
 
 el("btnEn").addEventListener("click", () => renderLanguage("en"));
 el("btnEs").addEventListener("click", () => renderLanguage("es"));
+for (const radio of document.querySelectorAll('input[name="edition"]')) {
+  radio.addEventListener("change", (e) => {
+    currentEdition = e.target.value;
+    if (loadedState && loadedState.stage === "patched") {
+      loadedState = { stage: "loaded", name: loadedState.name, norm: loadedState.norm };
+    }
+    renderEditionUI();
+    renderStatus();
+  });
+}
 el("romInput").addEventListener("change", (e) => handleFile(e.target.files[0]));
 
 const dropzone = el("dropzone");
@@ -1227,14 +1442,15 @@ dropzone.addEventListener("drop", (e) => {
 
 el("applyBtn").addEventListener("click", () => {
   if (!loadedState || !loadedState.norm || !loadedState.norm.valid) return;
+  const ed = META.editions[currentEdition];
   try {
-    const patchBytes = b64ToBytes(PATCH_B64);
+    const patchBytes = b64ToBytes(PATCHES_B64[currentEdition]);
     const t0 = performance.now();
     const outBytes = applyBps(loadedState.norm.bytes, patchBytes);
     const outCrc = crc32(outBytes);
     const outSha = sha256Hex(outBytes);
-    if (outSha !== META.outSha256) {
-      throw new Error("SHA-256 mismatch: got " + outSha + ", expected " + META.outSha256);
+    if (outSha !== ed.outSha256) {
+      throw new Error("SHA-256 mismatch: got " + outSha + ", expected " + ed.outSha256);
     }
     const ms = (performance.now() - t0).toFixed(1);
     loadedState = {
@@ -1242,8 +1458,9 @@ el("applyBtn").addEventListener("click", () => {
       name: loadedState.name,
       norm: loadedState.norm,
       info: {
+        ver: ed.version,
         ms,
-        out: META.outName,
+        out: ed.outName,
         size: outBytes.length.toLocaleString(currentLang === "es" ? "es-ES" : "en-US"),
         crc: hex32(outCrc),
         sha: outSha
@@ -1254,7 +1471,7 @@ el("applyBtn").addEventListener("click", () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = META.outName;
+    a.download = ed.outName;
     document.body.appendChild(a);
     a.click();
     a.remove();
