@@ -4,12 +4,12 @@
 # Expected Input ROM (user-supplied, NOT included):
 #   b052e81ce9ff1baba78d6628007db787d383c43309b57415e73d192d0ecc82f6  Cannon Fodder (World).j64  (CRC32 BDA405C6, 2097152 bytes)
 # Expected Output ROM — v2.0 (Bugfix + Mouse & Controls):
-#   ad71c5f1a0a9759dfa6d8ace0facbf459e6152e5026235dbb64ec000a8129da4  Cannon Fodder (v2.0 Mouse & Controls).j64  (CRC32 7D305F9C, 2097152 bytes)
+#   c873c2fefd2b486a2e17e45c99f1da9820a64072c7879d8d74aa5e3a8ca012d1  Cannon Fodder (v2.0 Mouse & Controls).j64  (CRC32 A088ADDF, 2097152 bytes)
 # Expected Output ROM — v1.0 (Bugfix Only — Purist):
 #   b990d7a210a9921bce15210d8118ae5714f9bc1ee061b0e58da2d77c3fa64115  Cannon Fodder (Bugfix v1.0).j64  (CRC32 17711074, 2097152 bytes)
 #
 # Release Files (SHA-256):
-e31624f3c2a34dc2e8583b7017de9a44bcd9df55f0acffcf2e23e4f5fd559703  cannon_fodder_v2_mouse_controls.bps
+8cf596d1f4995298f2f4bce7fea435ab43b1f4b2ceeaeb678944ac2a206febff  cannon_fodder_v2_mouse_controls.bps
 f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6  cannon_fodder_bugfix.bps
-3b3dd79dedcce7e83e9031d52e3b38868f5649cf4caaddc13d66f4f83dc92f3b  index.html
-26bcbf7713803ac661c5ebdcdccc9cbd22af82cdce258d7c4e10588d3c050b0e  README.txt
+6c527220f7b0abc921d7ffea09bf5a3620751225d359f0c83306b864068c9b44  index.html
+da56aaffaca035a833199815270323525d52bab682a27de6e3fae7ea952b1df7  README.txt

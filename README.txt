@@ -9,7 +9,7 @@
 --------------------------------------------------------------------------------
 1. TWO EDITIONS INCLUDED (CHOOSE IN THE WEB PATCHER OR WITH FLIPS)
 --------------------------------------------------------------------------------
-Edition A — v2.0: Bugfix + Mouse & Controls  [cannon_fodder_v2_mouse_controls.bps, 1,741 B]
+Edition A — v2.0: Bugfix + Mouse & Controls  [cannon_fodder_v2_mouse_controls.bps, 1,757 B]
   Includes ALL 5 fixes from v1.0 PLUS:
   - Native Atari ST / Amiga Mouse driver on Port 2 (~2 kHz TOM PIT quadrature
     sampler, zero dropped counts on fast sweeps; coexists with Port 1 JagPad /
@@ -54,22 +54,33 @@ Cannon Fodder (World).j64 (2,097,152 bytes, CRC32 BDA405C6).
 --------------------------------------------------------------------------------
 2. VERIFICATION & COMPATIBILITY STATUS
 --------------------------------------------------------------------------------
+- Verified on physical MiSTer FPGA DE10-Nano (both Jaguar RevB_20261203.rbf
+  Stock 1993 mode and upstream MiSTer-devel Jaguar_20260811.rbf):
+    * Clean cold boot through retail Atari boot.rom RSA signature check ->
+      Poppy title -> Boot Hill -> Mission 1 live gameplay; ADV7513 HDMI locked
+      at 720p VIC=4, CTS=74,250 exact (74.250 MHz).
+    * Real Port 2 mouse (Mouse: JoyPort2 via rtl/ps2_mouse.v): verified +X
+      (Right) and +Y (Down, non-inverted out of the box), LMB walk, RMB red
+      crosshair + rifle fire, LMB+RMB grenade chord, Port 1 D-Pad coexistence,
+      and Pause menu.
+    * Real 93C46 EEPROM persistence (.sav): both slots verified with magic
+      "CF" (0x4346), mRecruit_NextID=2, zeroed padding, and checksum 0x8B4E.
+    * Passive ADR-0015 D3 HWD1 telemetry in live Mission 1: 64/64 frames
+      (closure_errors=0), OP ovr=0, clockwork 3-VBL (20.0 Hz) cadence, 71.1%
+      68000 idle headroom (0 slowdown from 2 kHz PIT ISR).
 - Verified in JagLab (--stock --strict --bios boot.rom) & libjaglab_core HIL:
     * v1.0 & v2.0 pass all 5 terrains on LOST IN SERVICE & HEROES IN VICTORY
       (Ranks 9-15) + all 7 EEPROM/Jools/legacy-1995 checks with 0 68000
       exceptions, 0 strict HWBugs.pdf errata hits, and 0 audio underruns.
-    * v2.0 TOM PIT measured at ~1,987 Hz (target 1,999.3 Hz); D-Pad Frame-1
+    * v2.0 TOM PIT measured at ~2,042 Hz (target 1,999.3 Hz); D-Pad Frame-1
       +1 px, zero-overshoot reversal, Pro Controller L/R/X/Y/Z, and Pause */#
       hotkeys all verified.
     * v2.0 Port 2 quadrature HIL test passed 7/7 pixel-exact: ST Mouse slow &
       fast sweeps (+54,-36 with 0 dropped steps), LMB / RMB / LMB+RMB chord,
       Y-Invert mode, 2x sensitivity, and Amiga-on-ST adapter mode.
-- Pending real-hardware confirmation:
-    * Neither build has yet been tested by the author on a physical DE10-Nano
-      MiSTer FPGA (with retail boot.rom RSA check, USB mouse on JoyPort2, and
-      physical 93C46 EEPROM) or on a 1993 Atari Jaguar / GameDrive / Skunkboard.
-      Note on MiSTer Y-axis: if Y feels inverted on MiSTer's rtl/ps2_mouse.v,
-      press PAUSE then # once to toggle Y-Invert. Hardware reports are welcome!
+- Pending confirmation on original 1993 Atari Jaguar console / GameDrive /
+  Skunkboard (the v2.0 ISR cleanly masks PIT during VBL to respect original
+  TOM MISC.NET/ARB.NET ihandler bus arbitration). Hardware reports welcome!
 
 --------------------------------------------------------------------------------
 3. CHECKSUMS
@@ -79,20 +90,20 @@ Cannon Fodder (World).j64 (2,097,152 bytes, CRC32 BDA405C6).
     SHA-256: b052e81ce9ff1baba78d6628007db787d383c43309b57415e73d192d0ecc82f6
 
   Output ROM — v2.0 Mouse & Controls:
-    Cannon Fodder (v2.0 Mouse & Controls).j64  (2,097,152 B · CRC32 0x7D305F9C)
-    SHA-256: ad71c5f1a0a9759dfa6d8ace0facbf459e6152e5026235dbb64ec000a8129da4
+    Cannon Fodder (v2.0 Mouse & Controls).j64  (2,097,152 B · CRC32 0xA088ADDF)
+    SHA-256: c873c2fefd2b486a2e17e45c99f1da9820a64072c7879d8d74aa5e3a8ca012d1
 
   Output ROM — v1.0 Bugfix Only (Purist):
     Cannon Fodder (Bugfix v1.0).j64  (2,097,152 B · CRC32 0x17711074)
     SHA-256: b990d7a210a9921bce15210d8118ae5714f9bc1ee061b0e58da2d77c3fa64115
 
   Release Files:
-    cannon_fodder_v2_mouse_controls.bps (1,741 B · CRC32 0x2144DF1C)
-      SHA-256: e31624f3c2a34dc2e8583b7017de9a44bcd9df55f0acffcf2e23e4f5fd559703
+    cannon_fodder_v2_mouse_controls.bps (1,757 B · CRC32 0x2144DF1C)
+      SHA-256: 8cf596d1f4995298f2f4bce7fea435ab43b1f4b2ceeaeb678944ac2a206febff
     cannon_fodder_bugfix.bps (923 B · CRC32 0x2144DF1C)
       SHA-256: f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6
-    index.html (62,078 B)
-      SHA-256: 3b3dd79dedcce7e83e9031d52e3b38868f5649cf4caaddc13d66f4f83dc92f3b
+    index.html (62,864 B)
+      SHA-256: 6c527220f7b0abc921d7ffea09bf5a3620751225d359f0c83306b864068c9b44
 
 
 ================================================================================
@@ -102,7 +113,7 @@ Cannon Fodder (World).j64 (2,097,152 bytes, CRC32 BDA405C6).
 --------------------------------------------------------------------------------
 1. DOS EDICIONES DISPONIBLES
 --------------------------------------------------------------------------------
-Edicion A — v2.0: Bugfix + Mouse y Controles  [cannon_fodder_v2_mouse_controls.bps, 1,741 B]
+Edicion A — v2.0: Bugfix + Mouse y Controles  [cannon_fodder_v2_mouse_controls.bps, 1,757 B]
   Incluye las 5 correcciones de v1.0 MAS:
   - Driver nativo de Mouse Atari ST / Amiga en Puerto 2 (muestreo TOM PIT a
     ~2 kHz, cero pasos perdidos, convive con el JagPad/Pro Controller en
@@ -132,10 +143,16 @@ Cannon Fodder (World).j64 (2.097.152 bytes, CRC32 0xBDA405C6).
 --------------------------------------------------------------------------------
 2. ESTADO DE VERIFICACION
 --------------------------------------------------------------------------------
+- Verificado en MiSTer FPGA DE10-Nano fisico (tanto en Jaguar RevB_20261203.rbf
+  en modo Stock 1993 como en el core upstream MiSTer-devel Jaguar_20260811.rbf):
+  arranque en frio con firma RSA de boot.rom retail, HDMI 720p VIC=4 CTS=74250
+  exacto, mouse real en Puerto 2 (+X derecha, +Y abajo sin invertir, LMB/RMB y
+  acorde granada), coexistencia con D-Pad Puerto 1, EEPROM 93C46 fisica (.sav
+  con firma "CF" y checksum valido) y HWD1 en Mision 1 (64/64, 0 overruns,
+  71,1% margen ocioso en 68000).
 - Verificado al 100% en JagLab (--stock --strict --bios boot.rom) y test real
   de cuadratura de mouse ST/Amiga en Puerto 2 contra libjaglab_core (7/7 tests
   exactos al pixel + 7/7 regresion v1.0, 0 excepciones, 0 erratas, 0 cortes).
-- Pendiente de confirmacion en hardware real (DE10-Nano MiSTer FPGA con
-  boot.rom retail / mouse USB / EEPROM fisica y consola Jaguar 1993 / GameDrive).
-  Si en MiSTer el eje Y del mouse sale invertido, pulsa PAUSE y luego # una vez.
+- Pendiente de confirmacion en consola Atari Jaguar 1993 fisica / GameDrive /
+  Skunkboard (el ISR v2.0 respeta la arbitracion TOM ihandler/ARB.NET de 1993).
 ================================================================================
