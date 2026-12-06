@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="1-click offline BPS1 web patcher for Cannon Fodder (Atari Jaguar) — fixes the Rank 9-15 Promotion &amp; Memorial crash and 93C46 EEPROM save/load bugs.">
+<title>Cannon Fodder (Atari Jaguar) — Bugfix Patch v1.0 Offline BPS1 Patcher</title>
+<style>
+  :root {
+    color-scheme: light dark;
+
+    --bg-light: #f8fafc;
+    --bg-dark: #0b1120;
+    --surface-light: #ffffff;
+    --surface-dark: #111827;
+    --surface-alt-light: #f1f5f9;
+    --surface-alt-dark: #1e293b;
+    --text-light: #0f172a;
+    --text-dark: #f1f5f9;
+    --text-soft-light: #334155;
+    --text-soft-dark: #cbd5e1;
+    --muted-light: #475569;
+    --muted-dark: #94a3b8;
+    --border-light: #e2e8f0;
+    --border-dark: #1f2937;
+    --border-strong-light: #cbd5e1;
+    --border-strong-dark: #334155;
+    --accent-light: #b91c1c;
+    --accent-dark: #f87171;
+    --accent-btn-light: #0f172a;
+    --accent-btn-dark: #f8fafc;
+    --accent-btn-text-light: #ffffff;
+    --accent-btn-text-dark: #0f172a;
+    --accent-btn-hover-light: #1e293b;
+    --accent-btn-hover-dark: #e2e8f0;
+    --ok-bg-light: #f0fdf4;
+    --ok-bg-dark: #052e16;
+    --ok-border-light: #86efac;
+    --ok-border-dark: #166534;
+    --ok-text-light: #14532d;
+    --ok-text-dark: #bbf7d0;
+    --err-bg-light: #fef2f2;
+    --err-bg-dark: #450a0a;
+    --err-border-light: #fca5a5;
+    --err-border-dark: #991b1b;
+    --err-text-light: #7f1d1d;
+    --err-text-dark: #fecaca;
+    --focus-light: #1d4ed8;
+    --focus-dark: #60a5fa;
+
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-alt: var(--surface-alt-light);
+    --text: var(--text-light);
+    --text-soft: var(--text-soft-light);
+    --muted: var(--muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --accent: var(--accent-light);
+    --accent-btn: var(--accent-btn-light);
+    --accent-btn-text: var(--accent-btn-text-light);
+    --accent-btn-hover: var(--accent-btn-hover-light);
+    --ok-bg: var(--ok-bg-light);
+    --ok-border: var(--ok-border-light);
+    --ok-text: var(--ok-text-light);
+    --err-bg: var(--err-bg-light);
+    --err-border: var(--err-border-light);
+    --err-text: var(--err-text-light);
+    --focus: var(--focus-light);
+
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    accent-color: var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --text: var(--text-dark);
+      --text-soft: var(--text-soft-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --accent: var(--accent-dark);
+      --accent-btn: var(--accent-btn-dark);
+      --accent-btn-text: var(--accent-btn-text-dark);
+      --accent-btn-hover: var(--accent-btn-hover-dark);
+      --ok-bg: var(--ok-bg-dark);
+      --ok-border: var(--ok-border-dark);
+      --ok-text: var(--ok-text-dark);
+      --err-bg: var(--err-bg-dark);
+      --err-border: var(--err-border-dark);
+      --err-text: var(--err-text-dark);
+      --focus: var(--focus-dark);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --text-soft: light-dark(var(--text-soft-light), var(--text-soft-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-btn: light-dark(var(--accent-btn-light), var(--accent-btn-dark));
+      --accent-btn-text: light-dark(var(--accent-btn-text-light), var(--accent-btn-text-dark));
+      --accent-btn-hover: light-dark(var(--accent-btn-hover-light), var(--accent-btn-hover-dark));
+      --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+      --ok-border: light-dark(var(--ok-border-light), var(--ok-border-dark));
+      --ok-text: light-dark(var(--ok-text-light), var(--ok-text-dark));
+      --err-bg: light-dark(var(--err-bg-light), var(--err-bg-dark));
+      --err-border: light-dark(var(--err-border-light), var(--err-border-dark));
+      --err-text: light-dark(var(--err-text-light), var(--err-text-dark));
+      --focus: light-dark(var(--focus-light), var(--focus-dark));
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--accent-btn);
+    color: var(--accent-btn-text);
+    font: 600 13px var(--sans);
+    text-decoration: none;
+  }
+
+  .wrap {
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    min-height: 60px;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-accent {
+    color: var(--accent);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pill-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface-alt);
+  }
+
+  .lang-btn {
+    min-inline-size: 42px;
+    min-block-size: 34px;
+    padding: 4px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--accent-btn);
+    color: var(--accent-btn-text);
+  }
+
+  main.wrap {
+    flex: 1;
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+
+  .hero {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  h1 {
+    margin: 0 0 12px 0;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h1:focus {
+    outline: none;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 15.5px;
+    max-width: 68ch;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+
+  .section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child {
+    border-bottom: 0;
+  }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 14px 0;
+  }
+
+  .dropzone {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    border: 2px dashed var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .dropzone:hover,
+  .dropzone.dragover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }
+
+  .dropzone:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .drop-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .drop-hint {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .status-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .status-err {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .primary-btn {
+    flex: 1 1 280px;
+    min-block-size: 46px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--accent-btn);
+    color: var(--accent-btn-text);
+    font: 600 15px var(--sans);
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+  }
+
+  .primary-btn:hover:not(:disabled) {
+    background: var(--accent-btn-hover);
+  }
+
+  .primary-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 46px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 13.5px var(--mono);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .secondary-link:hover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }
+
+  :where(a:any-link, button, summary):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+  }
+
+  .card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-soft);
+    font-size: 13.5px;
+  }
+
+  .card li + li {
+    margin-top: 5px;
+  }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 12px 16px;
+  }
+
+  details + details {
+    margin-top: 10px;
+  }
+
+  summary {
+    list-style: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    min-block-size: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: "";
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: var(--muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 5.2a.9.9 0 0 1 1.27 0L8 8.73l3.53-3.53a.9.9 0 1 1 1.27 1.27l-4.17 4.17a.9.9 0 0 1-1.26 0L3.2 6.47a.9.9 0 0 1 0-1.27Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 5.2a.9.9 0 0 1 1.27 0L8 8.73l3.53-3.53a.9.9 0 1 1 1.27 1.27l-4.17 4.17a.9.9 0 0 1-1.26 0L3.2 6.47a.9.9 0 0 1 0-1.27Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  details[open] > summary::before {
+    rotate: 0deg;
+    background-color: var(--accent);
+  }
+
+  details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary::before {
+      transition: rotate 0.2s ease, background-color 0.2s ease;
+    }
+
+    details::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 0.25s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .details-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text-soft);
+  }
+
+  .details-body ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .details-body li + li {
+    margin-top: 6px;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .data-table th {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .data-table td {
+    font-family: var(--mono);
+    word-break: break-all;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--surface-alt);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .legal {
+    margin: 16px 0 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .pagefoot {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .pagefoot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .foot-links {
+    display: inline-flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .foot-links a {
+    color: var(--text-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .foot-links a:hover {
+    color: var(--accent);
+  }
+
+  @media (pointer: coarse) {
+    .lang-btn {
+      min-inline-size: 46px;
+      min-block-size: 40px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pill-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden" id="skipLink">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">CANNON FODDER <span class="brand-accent">BUGFIX v1.0</span> · ATARI JAGUAR</span>
+    <div class="topbar-right">
+      <span class="pill-meta" id="topMeta">BPS1 · 100% offline</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="btnEs" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" id="heroEyebrow">Atari Jaguar (1993 Stock) · Differential BPS1 Patch</p>
+    <h1 id="main-content" tabindex="-1">Cannon Fodder — Bugfix Patch v1.0</h1>
+    <p class="lead" id="heroLead">Fix the infamous Promotion &amp; Memorial screen crash (Ranks 9–15) and 93C46 EEPROM save/load bugs directly in your browser. Everything runs 100% locally and offline — your ROM never leaves your computer.</p>
+    <ul class="chips" id="heroChips" role="list">
+      <li>Rank 9–15 Crash Fixed</li>
+      <li>93C46 EEPROM Hardened</li>
+      <li>Jools Clone Fix</li>
+      <li>2 MiB · jagcrypt -u</li>
+      <li>CRC32 + SHA-256 Verified</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 id="stepTitle">1. Select your original 1995 Cannon Fodder ROM</h2>
+    <label class="dropzone" id="dropzone" for="romInput">
+      <input class="visually-hidden" type="file" id="romInput" accept=".j64,.jag,.rom,.bin" aria-describedby="dropHint">
+      <span class="drop-title" id="dropTitle">Click here or drag &amp; drop Cannon Fodder (World).j64 (2 MB)</span>
+      <span class="drop-hint" id="dropHint">Expected retail dump: CRC32 0xBDA405C6 (byte-swapped .jag &amp; headered dumps are normalized automatically)</span>
+    </label>
+
+    <div class="status-box" id="statusBox" role="status" aria-live="polite" aria-atomic="true">Waiting for your original 2 MB Cannon Fodder ROM...</div>
+
+    <div class="actions">
+      <button type="button" class="primary-btn" id="applyBtn" disabled>Patch &amp; Download Cannon Fodder (Bugfix v1.0).j64</button>
+      <a class="secondary-link" id="bpsDownload" href="cannon_fodder_bugfix.bps" download="cannon_fodder_bugfix.bps">Download .bps</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 id="highlightsTitle">What is fixed in Bugfix v1.0</h2>
+    <div class="grid" id="highlightsGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2 id="infoTitle">Root Causes, Verification &amp; Checksums</h2>
+
+    <details>
+      <summary id="techSummary">Technical Breakdown of the 5 Fixes (68000 / RNC1 / 93C46)</summary>
+      <div class="details-body" id="techBody"></div>
+    </details>
+
+    <details>
+      <summary id="compatSummary">Verification Status &amp; Hardware Compatibility</summary>
+      <div class="details-body" id="compatBody"></div>
+    </details>
+
+    <details>
+      <summary id="hashSummary">Technical Checksums (Input ROM, Patch &amp; Output ROM)</summary>
+      <div class="details-body">
+        <table class="data-table">
+          <caption class="visually-hidden" id="hashCaption">Patch and ROM cryptographic checksums</caption>
+          <tbody id="hashTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="legal" id="legalNote"></p>
+  </section>
+</main>
+
+<footer class="pagefoot">
+  <div class="wrap pagefoot-inner">
+    <span>Cannon Fodder · Bugfix v1.0 · 2026-12-06</span>
+    <span class="foot-links">
+      <a href="cannon_fodder_bugfix.bps" download="cannon_fodder_bugfix.bps">cannon_fodder_bugfix.bps</a>
+      <a href="README.txt">README.txt</a>
+      <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>
+    </span>
+    <span id="footRight">Pure-JS BPS1 + CRC32 + SHA-256 · Zero external network calls</span>
+  </div>
+</footer>
+
+<script>
+const META = {"version": "v1.0", "releaseDate": "2026-12-06", "bpsFile": "cannon_fodder_bugfix.bps", "bpsSize": 923, "bpsCrc": "0xC98A3C80", "bpsSha256": "f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6", "outName": "Cannon Fodder (Bugfix v1.0).j64", "inSize": 2097152, "inCrc": "0xBDA405C6", "inCrcNum": 3181643206, "inSha256": "b052e81ce9ff1baba78d6628007db787d383c43309b57415e73d192d0ecc82f6", "outSize": 2097152, "outCrc": "0x17711074", "outSha256": "b990d7a210a9921bce15210d8118ae5714f9bc1ee061b0e58da2d77c3fa64115"};
+const PATCH_B64 = "QlBTMQB//gB//oAlk/YSzGYilcp3oNKSz3ixiYX6e97T9RP65f2IPKOFH9YB3gixRTMzj/a6rYnvH1fAcw7AEdmQWY+ycu64W6ligx2lG4MsfRSuGU4WfbkisQ3V2pVI30wLq8FmOloy6G8Vnhqw71gyAz4nndvlhEsxD562FmnKFv8V4NFWTRB/yPGn6+YEZ8vWkodxO+0vWtPt3d+/p2BIVsM0Wgq79YRho3D+FjSLzgyTMtYpbhdlY7poeVMtID22Fw3VR6Pq2v+1/1FUrixqr63f2Cvqqrt/7lMpoaOw7ncaA/OwvIq4a7jPWAcMunjQVfgN0HklfrU399McNzJPMETJ3KRoGt2tSwzODhxCKXEYT/N34+vCVDMg4T0w8lLwc4VMyP9EEp0GXPi97gUyoSR54/hU+UGjXFc+tC9CSpIm77Pa+OyLQHVWtTSCbVwmCACSZamCgBNNvGAHk/nz+OwltKXqpnmXxnImxxBq9ftZufeG268XTpWof3FHenfaE/xGW6zrIXI0FO78zqtoRwVD1IHOpY4N7YyYNrmMmY75T0gOB6muuFWL5TdIfB6wwODHkT3PE8e5zEvrQBn+pYNh31E9CfWZ0HecHoaYtS6+IRLQQrwWW7U3Gzbk4ZEksDCEfsbDOZXz4uhAndvIyRQtBDyAHhQzZeVURD0yHsZM1bQ5s+kwyReKv2ymg4+37eIZhQ9i9J8yBNA5qJb8FAIRbGLRxuYyGgp8I5zmXv9CGu+mIkVPKUh9o/tjOIaxvaAlglOEvPTHQJwHhmny/khAugx/KYvdhjKiOkopX/B8+Q/IGDptbOGfGeEyaazSmpJZvIacEIrLDRvXa+MxaTTOlAhYirM+nvJZEZM/14DJsbYaVooiFKMAbTCCiQYRvHSXtU75AAYR7E51TvkABhF4KIOJcU5xTGOcgciqEFhCgHwKnoHIogskgXyCxzxNdoAMmqelNE2AhU5xlwF6gNM1PpuluQACH/6wUGcIMJYvUJSBlpY+FYi7z5nQTnUz/ENGjiiAkyu6jq75BEK5AA5QLEK5AA5QMEK5AA5QNEK5AA5QOE75AAIlgJYHgo1I5/CAl1oNmaFwB3IAdAA2EGqWEiOUrQRgClJCUkO2QW8CMp4JUriJ5Ax5lxRehI1mCDY5j4z9YAg2OQAZDITWQgxDAWhvBDY8AWi2QWwCNgEzwwAZBcaWR+wkbI3GBaS9dBBxF4A8isk=";
+
+const COPY = {
+  en: {
+    docTitle: "Cannon Fodder (Atari Jaguar) — Bugfix Patch " + META.version + " Offline BPS1 Patcher",
+    skipLink: "Skip to main content",
+    topMeta: "BPS1 · 100% offline",
+    heroEyebrow: "Atari Jaguar (1993 Stock) · Differential BPS1 Patch",
+    heroTitle: "Cannon Fodder — Bugfix Patch " + META.version,
+    heroLead: "Fix the infamous Promotion & Memorial screen crash (Ranks 9–15) and 93C46 EEPROM save/load bugs directly in your browser. Everything runs 100% locally and offline — your ROM never leaves your computer.",
+    chips: [
+      "Rank 9–15 Crash Fixed",
+      "93C46 EEPROM Hardened",
+      "Jools Clone Fix",
+      "2 MiB · jagcrypt -u",
+      "CRC32 + SHA-256 Verified"
+    ],
+    stepTitle: "1. Select your original 1995 Cannon Fodder ROM",
+    dropTitle: "Click here or drag & drop Cannon Fodder (World).j64 (2 MB)",
+    dropHint: "Expected retail dump: CRC32 " + META.inCrc + " (byte-swapped .jag & headered dumps are normalized automatically)",
+    statusWait: "Waiting for your original 2 MB Cannon Fodder ROM...",
+    applyBtn: "Patch & Download " + META.outName,
+    bpsDownload: "Download .bps (" + (META.bpsSize / 1024).toFixed(1) + " KB)",
+    highlightsTitle: "What is fixed in Bugfix " + META.version,
+    cards: [
+      {
+        title: "Promotion & Memorial Crash (Ranks 9–15)",
+        items: [
+          "Fixes the 1,576-byte DRAM overlap in Service_Show where background decompression overwrote Rank 9–15 badge sprites",
+          "Eliminates the Rank 9 vertical-line corruption and Rank 10–15 68000 Address Error / hard lockup (first hit around Mission 5)",
+          "Relocates all 4 screen-background pointers from 0x0EC1B0 to 0x0EC800 (40 B past rank sprites, 8 KB clear before 0x0FE1B0)",
+          "Verified across all 5 terrains (Jungle, Desert, Ice, Moor, Interior) on both LOST IN SERVICE & HEROES IN VICTORY"
+        ]
+      },
+      {
+        title: "93C46 EEPROM Save Reliability & Anti-Wear",
+        items: [
+          "Stops unconditional 64-word EEPROM rewrites on every Boot Hill visit (valid revisits now perform 0 writes; blank init 256 -> 26 writes)",
+          "Masks all 68000 interrupts (SR=$2700) around every EEPROM word write, matching the retail read path",
+          "Reads each word first and writes only changed words (single-slot save drops from 64 to ~13 writes; duplicate save = 0 writes)",
+          "Leaves the untouched save slot completely undisturbed during saves, protecting against power-loss corruption"
+        ]
+      },
+      {
+        title: "Recruit Roster & Squad Load Fixes",
+        items: [
+          "Fixes the 'Jools clone' bug: saves & restores mRecruit_NextID (0x1905C6) using unused slot words + magic 'CF' (0x4346)",
+          "100% compatible with existing 1995 retail saves (reconstructs mRecruit_NextID safely when loading legacy saves without 'CF')",
+          "Fixes ghost empty squad slots on Load (restores sprite = -1 for all empty entries with recruitID < 0)",
+          "Zero gameplay, audio, or graphics changes — same 2 MiB flat cartridge, re-signed with jagcrypt -u"
+        ]
+      }
+    ],
+    infoTitle: "Root Causes, Verification & Checksums",
+    techSummary: "Technical Breakdown of the 5 Fixes (68000 / RNC1 / 93C46)",
+    techLines: [
+      "Fix 1 — Service_Show buffer relocation (8 bytes): DRAM 0x040210, 0x05F39C, 0x05F426, 0x05F79C changed from 0x000EC1B0 to 0x000EC800 so the 64,048-byte background unpack no longer corrupts Ranks 9–15 (0x0EC1A0..0x0EC7D8). All ~90 RNC1 unpacks across the executable were audited.",
+      "Fix 2 — Boot Hill no-op rewrite removal (4 bytes): DRAM 0x02257A (jsr %pc@(0x0224EA)) replaced with nop; nop so valid EEPROMs are not rewritten on every Boot Hill entry.",
+      "Fix 3 — Atomic diff-only EEPROM writer (DRAM 0x0224EA -> 0x061178): clears stale 0x0E4AF2, masks SR=$2700 per word, compares against 0x021FFE readback, and only calls 0x021F96 when the word differs.",
+      "Fix 4 — Recruit counter save/load (DRAM 0x0221BE -> 0x0611BC & 0x0224E2 -> 0x0611EC): stores 0x4346 ('CF') at 0x0E5000 and mRecruit_NextID at 0x0E5004, clears padding 0x0E502C..0x0E503B, and preserves the exact retail checksum (0x022580). Legacy 1995 saves reconstruct min(360, max(Home_dead + alive, max_active_id + 1)).",
+      "Fix 5 — Empty squad slot cleanup (in patch_load_hook): executes original clrw 0x0019059C and sets %a0@(4) = -1 whenever recruitID (%a0@) < 0. Total 68000 payload is 224 bytes at DRAM 0x061176 (ROM 0x1F1176..0x1F1255), replacing unused Amiga floppy-format joke strings."
+    ],
+    compatSummary: "Verification Status & Hardware Compatibility",
+    compatLines: [
+      "Verified in JagLab (--stock --strict --bios boot.rom): all 5 terrains (Jungle, Desert, Ice, Moor, Interior) complete LOST IN SERVICE (KIA Ranks 10 & 15) and HEROES IN VICTORY (Ranks 9, 10, 12, 14 -> 15) with 0 68000 Address Errors, 0 strict HWBugs.pdf errata hits, and 0 audio underruns.",
+      "Automated 7-point EEPROM & Save/Load suite passed 100% in JagLab: blank init (256 -> 26 writes), valid Boot Hill revisit (64 -> 0 writes), single-slot save (64 -> 13 writes, slot 1 untouched, IPL=7), duplicate save (0 writes), recruit roster continuity (next recruit ID 15 instead of cloning JOOLS), legacy 1995 save compatibility, and post-load Desert Service_Show.",
+      "Built strictly for Stock 1993 Atari Jaguar hardware (26.59 MHz, 2 MB DRAM, 2 MiB flat cartridge) and signed with Atari SDK jagcrypt -u (Universal Header).",
+      "Pending real-hardware confirmation: this build has not yet been tested by the author on a physical DE10-Nano MiSTer FPGA (with retail Jaguar boot.rom RSA signature check and physical 93C46 EEPROM) or on an original 1993 Atari Jaguar console / GameDrive / Skunkboard. Real-hardware test reports are very welcome!"
+    ],
+    hashSummary: "Technical Checksums (Input ROM, Patch & Output ROM)",
+    hashCaption: "Patch and ROM cryptographic checksums",
+    hashRows: [
+      ["Input ROM", "Cannon Fodder (World).j64 (2,097,152 B · CRC32 " + META.inCrc + ")"],
+      ["Input SHA-256", META.inSha256],
+      ["BPS Patch", META.bpsFile + " (" + META.bpsSize.toLocaleString("en-US") + " B · CRC32 " + META.bpsCrc + ")"],
+      ["Patch SHA-256", META.bpsSha256],
+      ["Output ROM", META.outName + " (2,097,152 B · CRC32 " + META.outCrc + ")"],
+      ["Output SHA-256", META.outSha256]
+    ],
+    legal: "Legal notice: This patch contains only differential BPS1 instructions and original clean-room bugfix code. No copyrighted ROM data or assets from Sensible Software, The Dome, Virgin Interactive, or Atari are distributed; you must supply your own legal dump of Cannon Fodder (1995).",
+    footRight: "Pure-JS BPS1 + CRC32 + SHA-256 · Zero external network calls",
+    normExact: "Exact Big-Endian retail dump (CRC32 " + META.inCrc + ")",
+    normSwap: "16-bit byte-swapped dump detected and normalized automatically (" + META.inCrc + ")",
+    normHdr: "Headered dump detected ({n} B header stripped automatically -> " + META.inCrc + ")",
+    normHdrSwap: "Headered + byte-swapped dump detected ({n} B header stripped & normalized -> " + META.inCrc + ")",
+    romOk: "[OK] Original ROM verified\n  File   : {name} ({size} bytes)\n  Status : {note}\n  CRC32  : {crc} (VALID)\n  SHA-256: {sha}",
+    romErr: "[ERROR] This file does not match Cannon Fodder (World).j64 (2 MB)\n  File   : {name} ({size} bytes)\n  CRC32  : {crc} (expected " + META.inCrc + ")",
+    patchOk: "[OK] Patch applied and cryptographically verified in {ms} ms!\n  Output : {out} ({size} bytes)\n  CRC32  : {crc} (MATCH)\n  SHA-256: {sha} (MATCH)",
+    patchErr: "[ERROR] Patch failed: {msg}"
+  },
+  es: {
+    docTitle: "Cannon Fodder (Atari Jaguar) — Parcheador Offline BPS1 Bugfix " + META.version,
+    skipLink: "Ir al contenido principal",
+    topMeta: "BPS1 · 100% offline",
+    heroEyebrow: "Atari Jaguar (Stock 1993) · Parche diferencial BPS1",
+    heroTitle: "Cannon Fodder — Parche Bugfix " + META.version,
+    heroLead: "Corrige el conocido cuelgue en las pantallas de Ascensos y Caídos (Rangos 9–15) y los fallos de guardado/carga en EEPROM 93C46 directamente en tu navegador. Todo corre 100% en local y sin conexión: tu ROM nunca sale de tu equipo.",
+    chips: [
+      "Crash Rangos 9–15 corregido",
+      "EEPROM 93C46 protegida",
+      "Sin clones de Jools",
+      "2 MiB · jagcrypt -u",
+      "Verificado CRC32 + SHA-256"
+    ],
+    stepTitle: "1. Selecciona tu ROM original de Cannon Fodder (1995)",
+    dropTitle: "Haz clic aquí o arrastra Cannon Fodder (World).j64 (2 MB)",
+    dropHint: "Volcado retail esperado: CRC32 " + META.inCrc + " (acepta y normaliza automáticamente volcados .jag byte-swapped o con cabecera)",
+    statusWait: "Esperando tu ROM original de 2 MB de Cannon Fodder...",
+    applyBtn: "Parchear y Descargar " + META.outName,
+    bpsDownload: "Descargar .bps (" + (META.bpsSize / 1024).toFixed(1) + " KB)",
+    highlightsTitle: "Qué corrige Bugfix " + META.version,
+    cards: [
+      {
+        title: "Cuelgue en Ascensos y Caídos (Rangos 9–15)",
+        items: [
+          "Corrige el solapamiento de 1.576 bytes en DRAM dentro de Service_Show donde el fondo descomprimido sobrescribía las insignias de Rango 9–15",
+          "Elimina las líneas verticales corruptas en Rango 9 y el Address Error 68000 / congelamiento permanente en Rangos 10–15 (aparecía desde Misión 5)",
+          "Reubica las 4 referencias del búfer de fondo de 0x0EC1B0 a 0x0EC800 (40 B tras el banco de rangos y 8 KB libres antes de 0x0FE1B0)",
+          "Verificado en los 5 terrenos (Jungla, Desierto, Hielo, Páramo, Interior) tanto en LOST IN SERVICE como en HEROES IN VICTORY"
+        ]
+      },
+      {
+        title: "Fiabilidad y Desgaste de EEPROM 93C46",
+        items: [
+          "Elimina la reescritura incondicional de 64 palabras al entrar a Boot Hill (visitas válidas pasan a 0 escrituras; inicio en blanco 256 -> 26)",
+          "Enmascara todas las interrupciones 68000 (SR=$2700) en cada palabra escrita, igualando a la ruta de lectura retail",
+          "Lee cada palabra antes y solo escribe las modificadas (guardar 1 slot baja de 64 a ~13 escrituras; guardado repetido = 0 escrituras)",
+          "Deja intacto el otro slot al guardar, protegiéndolo ante cortes de energía"
+        ]
+      },
+      {
+        title: "Lista de Reclutas y Carga de Escuadrón",
+        items: [
+          "Corrige el bug de 'clones de Jools': guarda y restaura mRecruit_NextID (0x1905C6) en palabras libres del slot con firma 'CF' (0x4346)",
+          "100% compatible con partidas guardadas de 1995 (reconstruye mRecruit_NextID de forma segura si la partida no tiene firma 'CF')",
+          "Corrige huecos vacíos del escuadrón al cargar (restaura sprite = -1 en entradas vacías con recruitID < 0)",
+          "Cero cambios en jugabilidad, gráficos o audio: mismo cartucho plano de 2 MiB, firmado con jagcrypt -u"
+        ]
+      }
+    ],
+    infoTitle: "Causas raíz, Verificación y Checksums",
+    techSummary: "Detalle técnico de las 5 correcciones (68000 / RNC1 / 93C46)",
+    techLines: [
+      "Fix 1 — Reubicación de búfer en Service_Show (8 bytes): DRAM 0x040210, 0x05F39C, 0x05F426 y 0x05F79C cambian de 0x000EC1B0 a 0x000EC800 para que el fondo de 64.048 bytes no sobrescriba Rangos 9–15 (0x0EC1A0..0x0EC7D8). Se auditaron las ~90 descompresiones RNC1 del ejecutable.",
+      "Fix 2 — Fin de reescritura incondicional en Boot Hill (4 bytes): DRAM 0x02257A (jsr %pc@(0x0224EA)) se reemplaza por nop; nop para no reescribir EEPROM válidas en cada visita.",
+      "Fix 3 — Escritor EEPROM atómico y diferencial (DRAM 0x0224EA -> 0x061178): limpia el flag 0x0E4AF2, enmascara SR=$2700 por palabra, compara contra lectura 0x021FFE y solo llama a 0x021F96 si cambió el valor.",
+      "Fix 4 — Persistencia de reclutas (DRAM 0x0221BE -> 0x0611BC y 0x0224E2 -> 0x0611EC): guarda 0x4346 ('CF') en 0x0E5000 y mRecruit_NextID en 0x0E5004, limpia relleno 0x0E502C..0x0E503B y usa el checksum retail exacto (0x022580). Partidas de 1995 reconstruyen min(360, max(Home_dead + vivos, max_id + 1)).",
+      "Fix 5 — Limpieza de huecos vacíos (en patch_load_hook): ejecuta el clrw 0x0019059C original y escribe -1 en %a0@(4) cuando recruitID (%a0@) < 0. El código añadido ocupa 224 bytes en DRAM 0x061176 (ROM 0x1F1176..0x1F1255), sustituyendo cadenas de broma de disquete Amiga sin uso."
+    ],
+    compatSummary: "Estado de verificación y compatibilidad",
+    compatLines: [
+      "Verificado en JagLab (--stock --strict --bios boot.rom): los 5 terrenos (Jungla, Desierto, Hielo, Páramo, Interior) completan LOST IN SERVICE (caídos Rangos 10 y 15) y HEROES IN VICTORY (Rangos 9, 10, 12, 14 -> 15) con 0 Address Errors 68000, 0 alertas HWBugs.pdf y 0 cortes de audio.",
+      "Batería automatizada de 7 pruebas de EEPROM y carga/guardado aprobada al 100% en JagLab: inicio en blanco (256 -> 26 escrituras), revisita válida (64 -> 0), guardado de 1 slot (64 -> 13, slot 1 intacto, IPL=7), guardado duplicado (0), continuidad de reclutas (siguiente ID 15 sin clonar a JOOLS), carga de partidas de 1995 y Service_Show tras cargar.",
+      "Diseñado estrictamente para silicio Atari Jaguar Stock 1993 (26,59 MHz, 2 MB DRAM, cartucho plano de 2 MiB) y firmado con Atari SDK jagcrypt -u (Universal Header).",
+      "Pendiente de confirmación en hardware real: esta versión aún no ha sido probada por el autor en una DE10-Nano MiSTer FPGA física (con verificación RSA de boot.rom retail y EEPROM 93C46 física) ni en una consola Atari Jaguar de 1993 / GameDrive / Skunkboard. ¡Los reportes en hardware real son muy bienvenidos!"
+    ],
+    hashSummary: "Checksums técnicos (ROM original, Parche y ROM final)",
+    hashCaption: "Checksums criptográficos del parche y las ROMs",
+    hashRows: [
+      ["ROM de entrada", "Cannon Fodder (World).j64 (2.097.152 B · CRC32 " + META.inCrc + ")"],
+      ["SHA-256 entrada", META.inSha256],
+      ["Parche BPS", META.bpsFile + " (" + META.bpsSize.toLocaleString("es-ES") + " B · CRC32 " + META.bpsCrc + ")"],
+      ["SHA-256 parche", META.bpsSha256],
+      ["ROM de salida", META.outName + " (2.097.152 B · CRC32 " + META.outCrc + ")"],
+      ["SHA-256 salida", META.outSha256]
+    ],
+    legal: "Aviso legal: Este parche contiene únicamente instrucciones diferenciales BPS1 y código original de corrección clean-room. No se redistribuyen recursos con derechos de autor de Sensible Software, The Dome, Virgin Interactive o Atari; debes aportar tu propio volcado legal de Cannon Fodder (1995).",
+    footRight: "BPS1 + CRC32 + SHA-256 en JS puro · Cero llamadas de red",
+    normExact: "Volcado retail Big-Endian exacto (CRC32 " + META.inCrc + ")",
+    normSwap: "Volcado byte-swapped de 16 bits detectado y normalizado automáticamente (" + META.inCrc + ")",
+    normHdr: "Volcado con cabecera detectado (cabecera de {n} B eliminada automáticamente -> " + META.inCrc + ")",
+    normHdrSwap: "Volcado con cabecera + byte-swap detectado (cabecera de {n} B eliminada y normalizada -> " + META.inCrc + ")",
+    romOk: "[OK] ROM original verificada correctamente\n  Archivo : {name} ({size} bytes)\n  Estado  : {note}\n  CRC32   : {crc} (VÁLIDO)\n  SHA-256 : {sha}",
+    romErr: "[ERROR] Este archivo no coincide con Cannon Fodder (World).j64 (2 MB)\n  Archivo : {name} ({size} bytes)\n  CRC32   : {crc} (se esperaba " + META.inCrc + ")",
+    patchOk: "[OK] ¡Parche aplicado y verificado criptográficamente en {ms} ms!\n  Salida  : {out} ({size} bytes)\n  CRC32   : {crc} (VERIFICADO)\n  SHA-256 : {sha} (VERIFICADO)",
+    patchErr: "[ERROR] No se pudo aplicar el parche: {msg}"
+  }
+};
+
+const CRC_TABLE = new Uint32Array(256);
+for (let i = 0; i < 256; i++) {
+  let c = i;
+  for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+  CRC_TABLE[i] = c >>> 0;
+}
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) {
+    c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+const SHA256_K = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+
+function sha256Hex(bytes) {
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+  const bitLen = bytes.length * 8;
+  const padLen = ((bytes.length + 9 + 63) & ~63);
+  const padded = new Uint8Array(padLen);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+  view.setUint32(padLen - 4, bitLen >>> 0, false);
+  const w = new Uint32Array(64);
+  for (let i = 0; i < padLen; i += 64) {
+    for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+    for (let j = 16; j < 64; j++) {
+      const s0 = ((w[j-15] >>> 7) | (w[j-15] << 25)) ^ ((w[j-15] >>> 18) | (w[j-15] << 14)) ^ (w[j-15] >>> 3);
+      const s1 = ((w[j-2] >>> 17) | (w[j-2] << 15)) ^ ((w[j-2] >>> 19) | (w[j-2] << 13)) ^ (w[j-2] >>> 10);
+      w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let j = 0; j < 64; j++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + SHA256_K[j] + w[j]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+  return [h0, h1, h2, h3, h4, h5, h6, h7].map(x => x.toString(16).padStart(8, "0")).join("");
+}
+
+function hex32(n) {
+  return "0x" + (n >>> 0).toString(16).toUpperCase().padStart(8, "0");
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function readU32LE(buf, pos) {
+  return (buf[pos] | (buf[pos + 1] << 8) | (buf[pos + 2] << 16) | (buf[pos + 3] << 24)) >>> 0;
+}
+
+function decodeVarint(buf, pos) {
+  let val = 0, shift = 1;
+  while (true) {
+    const b = buf[pos++];
+    val += (b & 0x7F) * shift;
+    if (b & 0x80) break;
+    shift *= 128;
+    val += shift;
+  }
+  return [val, pos];
+}
+
+function applyBps(source, patch) {
+  if (patch.length < 16 || patch[0] !== 0x42 || patch[1] !== 0x50 || patch[2] !== 0x53 || patch[3] !== 0x31) {
+    throw new Error("Invalid BPS1 header");
+  }
+  const srcCrc = readU32LE(patch, patch.length - 12);
+  const tgtCrc = readU32LE(patch, patch.length - 8);
+  const patCrc = readU32LE(patch, patch.length - 4);
+  if (crc32(patch.subarray(0, patch.length - 4)) !== patCrc) {
+    throw new Error("Corrupted BPS patch CRC32");
+  }
+  const actualSrcCrc = crc32(source);
+  if (actualSrcCrc !== srcCrc) {
+    throw new Error("Input ROM CRC32 (" + hex32(actualSrcCrc) + ") != expected (" + hex32(srcCrc) + ")");
+  }
+  let pos = 4, srcSize, tgtSize, metaSize;
+  [srcSize, pos] = decodeVarint(patch, pos);
+  [tgtSize, pos] = decodeVarint(patch, pos);
+  [metaSize, pos] = decodeVarint(patch, pos);
+  pos += metaSize;
+
+  const target = new Uint8Array(tgtSize);
+  let outPos = 0, srcRel = 0, tgtRel = 0;
+  const end = patch.length - 12;
+  while (pos < end) {
+    let cmd;
+    [cmd, pos] = decodeVarint(patch, pos);
+    const action = cmd & 3;
+    const length = (cmd >>> 2) + 1;
+    if (action === 0) {
+      target.set(source.subarray(outPos, outPos + length), outPos);
+      outPos += length;
+    } else if (action === 1) {
+      target.set(patch.subarray(pos, pos + length), outPos);
+      pos += length;
+      outPos += length;
+    } else if (action === 2) {
+      let d;
+      [d, pos] = decodeVarint(patch, pos);
+      const offset = (d & 1) ? -(d >>> 1) : (d >>> 1);
+      srcRel += offset;
+      target.set(source.subarray(srcRel, srcRel + length), outPos);
+      srcRel += length;
+      outPos += length;
+    } else if (action === 3) {
+      let d;
+      [d, pos] = decodeVarint(patch, pos);
+      const offset = (d & 1) ? -(d >>> 1) : (d >>> 1);
+      tgtRel += offset;
+      for (let i = 0; i < length; i++) target[outPos++] = target[tgtRel++];
+    }
+  }
+  const actualTgtCrc = crc32(target);
+  if (actualTgtCrc !== tgtCrc) {
+    throw new Error("Target CRC32 mismatch: " + hex32(actualTgtCrc) + " != " + hex32(tgtCrc));
+  }
+  return target;
+}
+
+function byteSwap16(buf) {
+  const out = new Uint8Array(buf.length);
+  for (let i = 0; i < buf.length; i += 2) {
+    out[i] = buf[i + 1];
+    out[i + 1] = buf[i];
+  }
+  return out;
+}
+
+function normalizeRom(raw) {
+  const expectedSize = META.inSize;
+  const expectedCrc = META.inCrcNum >>> 0;
+  const check = (candidate, kind, hdrLen) => {
+    if (candidate.length === expectedSize && crc32(candidate) === expectedCrc) {
+      const sha = sha256Hex(candidate);
+      if (sha === META.inSha256) {
+        return { bytes: candidate, valid: true, kind, hdrLen, crc: expectedCrc, sha };
+      }
+    }
+    return null;
+  };
+
+  const headerSizes = [0, 64, 128, 512, 8192];
+  for (const hdr of headerSizes) {
+    if (raw.length === expectedSize + hdr) {
+      const slice = hdr === 0 ? raw : raw.subarray(hdr);
+      const exact = check(slice, hdr === 0 ? "exact" : "hdr", hdr);
+      if (exact) return exact;
+      const swapped = check(byteSwap16(slice), hdr === 0 ? "swap" : "hdrSwap", hdr);
+      if (swapped) return swapped;
+    }
+  }
+  return { bytes: raw, valid: false, kind: "invalid", hdrLen: 0, crc: crc32(raw), sha: null };
+}
+
+function fmt(template, vars) {
+  return template.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
+}
+
+let currentLang = "en";
+let loadedState = null;
+
+const el = (id) => document.getElementById(id);
+
+function renderList(container, lines) {
+  const ul = document.createElement("ul");
+  for (const line of lines) {
+    const li = document.createElement("li");
+    li.textContent = line;
+    ul.appendChild(li);
+  }
+  container.replaceChildren(ul);
+}
+
+function renderLanguage(lang) {
+  currentLang = lang;
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.title = c.docTitle;
+  el("skipLink").textContent = c.skipLink;
+  el("btnEn").setAttribute("aria-pressed", String(lang === "en"));
+  el("btnEs").setAttribute("aria-pressed", String(lang === "es"));
+  el("topMeta").textContent = c.topMeta;
+  el("heroEyebrow").textContent = c.heroEyebrow;
+  el("main-content").textContent = c.heroTitle;
+  el("heroLead").textContent = c.heroLead;
+  el("stepTitle").textContent = c.stepTitle;
+  el("dropTitle").textContent = c.dropTitle;
+  el("dropHint").textContent = c.dropHint;
+  el("applyBtn").textContent = c.applyBtn;
+  el("bpsDownload").textContent = c.bpsDownload;
+  el("highlightsTitle").textContent = c.highlightsTitle;
+  el("infoTitle").textContent = c.infoTitle;
+  el("techSummary").textContent = c.techSummary;
+  el("compatSummary").textContent = c.compatSummary;
+  el("hashSummary").textContent = c.hashSummary;
+  el("hashCaption").textContent = c.hashCaption;
+  el("legalNote").textContent = c.legal;
+  el("footRight").textContent = c.footRight;
+
+  const chipNodes = c.chips.map((txt) => {
+    const li = document.createElement("li");
+    li.textContent = txt;
+    return li;
+  });
+  el("heroChips").replaceChildren(...chipNodes);
+
+  const cardNodes = c.cards.map((card) => {
+    const art = document.createElement("article");
+    art.className = "card";
+    const h3 = document.createElement("h3");
+    h3.textContent = card.title;
+    const ul = document.createElement("ul");
+    for (const item of card.items) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+    art.append(h3, ul);
+    return art;
+  });
+  el("highlightsGrid").replaceChildren(...cardNodes);
+
+  renderList(el("techBody"), c.techLines);
+  renderList(el("compatBody"), c.compatLines);
+
+  const rowNodes = c.hashRows.map(([label, value]) => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    const td = document.createElement("td");
+    td.textContent = value;
+    tr.append(th, td);
+    return tr;
+  });
+  el("hashTableBody").replaceChildren(...rowNodes);
+
+  renderStatus();
+}
+
+function renderStatus() {
+  const c = COPY[currentLang];
+  const box = el("statusBox");
+  if (!loadedState) {
+    box.className = "status-box";
+    box.textContent = c.statusWait;
+    return;
+  }
+  if (loadedState.stage === "patched") {
+    box.className = "status-box status-ok";
+    box.textContent = fmt(c.patchOk, loadedState.info);
+    return;
+  }
+  if (loadedState.stage === "patchErr") {
+    box.className = "status-box status-err";
+    box.textContent = fmt(c.patchErr, { msg: loadedState.msg });
+    return;
+  }
+  if (loadedState.norm.valid) {
+    let note = c.normExact;
+    if (loadedState.norm.kind === "swap") note = c.normSwap;
+    else if (loadedState.norm.kind === "hdr") note = fmt(c.normHdr, { n: loadedState.norm.hdrLen });
+    else if (loadedState.norm.kind === "hdrSwap") note = fmt(c.normHdrSwap, { n: loadedState.norm.hdrLen });
+    box.className = "status-box status-ok";
+    box.textContent = fmt(c.romOk, {
+      name: loadedState.name,
+      size: loadedState.norm.bytes.length.toLocaleString(currentLang === "es" ? "es-ES" : "en-US"),
+      note,
+      crc: hex32(loadedState.norm.crc),
+      sha: loadedState.norm.sha
+    });
+  } else {
+    box.className = "status-box status-err";
+    box.textContent = fmt(c.romErr, {
+      name: loadedState.name,
+      size: loadedState.norm.bytes.length.toLocaleString(currentLang === "es" ? "es-ES" : "en-US"),
+      crc: hex32(loadedState.norm.crc)
+    });
+  }
+}
+
+async function handleFile(file) {
+  if (!file) return;
+  const buf = await file.arrayBuffer();
+  const norm = normalizeRom(new Uint8Array(buf));
+  loadedState = { stage: "loaded", name: file.name, norm };
+  el("applyBtn").disabled = !norm.valid;
+  renderStatus();
+}
+
+el("btnEn").addEventListener("click", () => renderLanguage("en"));
+el("btnEs").addEventListener("click", () => renderLanguage("es"));
+el("romInput").addEventListener("change", (e) => handleFile(e.target.files[0]));
+
+const dropzone = el("dropzone");
+dropzone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropzone.classList.add("dragover");
+});
+dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+dropzone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropzone.classList.remove("dragover");
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+
+el("applyBtn").addEventListener("click", () => {
+  if (!loadedState || !loadedState.norm || !loadedState.norm.valid) return;
+  try {
+    const patchBytes = b64ToBytes(PATCH_B64);
+    const t0 = performance.now();
+    const outBytes = applyBps(loadedState.norm.bytes, patchBytes);
+    const outCrc = crc32(outBytes);
+    const outSha = sha256Hex(outBytes);
+    if (outSha !== META.outSha256) {
+      throw new Error("SHA-256 mismatch: got " + outSha + ", expected " + META.outSha256);
+    }
+    const ms = (performance.now() - t0).toFixed(1);
+    loadedState = {
+      stage: "patched",
+      name: loadedState.name,
+      norm: loadedState.norm,
+      info: {
+        ms,
+        out: META.outName,
+        size: outBytes.length.toLocaleString(currentLang === "es" ? "es-ES" : "en-US"),
+        crc: hex32(outCrc),
+        sha: outSha
+      }
+    };
+    renderStatus();
+    const blob = new Blob([outBytes], { type: "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = META.outName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    loadedState = { stage: "patchErr", name: loadedState.name, norm: loadedState.norm, msg: err.message };
+    renderStatus();
+  }
+});
+
+renderLanguage("en");
+</script>
+</body>
+</html>
