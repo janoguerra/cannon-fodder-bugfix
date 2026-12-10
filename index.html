@@ -864,10 +864,10 @@ const COPY = {
       {
         title: "All 5 v1.0 Bugfixes Included",
         items: [
-          "Promotion & Memorial Rank 9–15 crash fixed across all 5 terrains (0x0EC1B0 -> 0x0EC800)",
+          "Promotion & Memorial Rank 9–15 crash fixed across all 5 terrains",
           "No more Boot Hill full-chip EEPROM rewrites (64 -> 0 writes on valid revisits)",
-          "Atomic (SR=$2700), diff-only 93C46 saves (64 -> ~13 writes; other slot untouched)",
-          "'Jools clone' bug fixed (mRecruit_NextID persisted, 100% 1995 save compatible + empty-slot fix)"
+          "Atomic, diff-only 93C46 saves (64 -> ~13 writes; other slot untouched)",
+          "'Jools clone' bug fixed (recruit counter persisted, 100% 1995 save compatible + empty-slot fix)"
         ]
       }
     ],
@@ -875,9 +875,9 @@ const COPY = {
       {
         title: "Promotion & Memorial Crash (Ranks 9–15)",
         items: [
-          "Fixes the 1,576-byte DRAM overlap in Service_Show where background decompression overwrote Rank 9–15 badge sprites",
+          "Fixes the DRAM buffer overlap on Promotion & Memorial screens where background decompression overwrote Rank 9–15 badge sprites",
           "Eliminates Rank 9 vertical-line corruption and Rank 10–15 68000 Address Error / freeze (first hit at Mission 5)",
-          "Relocates all 4 screen-background pointers from 0x0EC1B0 to 0x0EC800 (40 B gap, 8 KB clear before 0x0FE1B0)",
+          "Relocates all 4 screen-background buffer references into safe clear DRAM",
           "Verified across all 5 terrains on both LOST IN SERVICE & HEROES IN VICTORY"
         ]
       },
@@ -885,7 +885,7 @@ const COPY = {
         title: "93C46 EEPROM Reliability & Anti-Wear",
         items: [
           "Stops unconditional 64-word EEPROM rewrites on Boot Hill (valid visits now perform 0 writes)",
-          "Masks all 68000 interrupts (SR=$2700) per word write, matching the retail read path",
+          "Masks 68000 interrupts during each word write for atomic saves, matching the retail read path",
           "Reads each word first and writes only changed words (single-slot save drops 64 -> ~13 writes)",
           "Leaves the untouched save slot undisturbed during saves"
         ]
@@ -893,14 +893,14 @@ const COPY = {
       {
         title: "Recruit Roster & Squad Load Fixes",
         items: [
-          "Fixes the 'Jools clone' bug: saves & restores mRecruit_NextID (0x1905C6) using unused slot words + magic 'CF'",
-          "100% compatible with existing 1995 retail saves (reconstructs mRecruit_NextID safely)",
-          "Fixes ghost empty squad slots on Load (restores sprite = -1 for recruitID < 0)",
+          "Fixes the 'Jools clone' bug by persisting and restoring the recruit roster counter inside unused save-slot padding",
+          "100% compatible with existing 1995 retail saves (reconstructs the roster counter safely)",
+          "Fixes ghost empty squad slots when loading a saved game",
           "100% unmodified retail controls · same 2 MiB cartridge signed with jagcrypt -u"
         ]
       }
     ],
-    infoTitle: "Controls, Technical Notes & Checksums",
+    infoTitle: "Controls, Architecture Notes & Checksums",
     ctrlSummary: "v2.0 Mouse, Pro Controller & Pause Hotkeys Guide",
     ctrlLines: [
       "Port 2 Mouse (ST / PS2 / Amiga): LMB = Walk / Click · RMB = Fire Gun · LMB + RMB simultaneously = Throw Grenade / Fire Rocket (works alongside Port 1 JagPad/Pro Controller).",
@@ -909,13 +909,13 @@ const COPY = {
       "In-Pause Mouse Hotkeys (while Pause menu is open): press * (STAR) to toggle 1x / 2x mouse sensitivity · press # (HASH) to cycle wiring/Y mode (0 = ST standard, 1 = ST Y-Inverted / Dedicated Amiga adapter, 2 = Amiga mouse on ST adapter, 3 = Amiga-on-ST Y-Inverted).",
       "Port 1 Jaguar Pro Controller (also works via keypad digits): L (4) = hold for 0.5x slow precision cursor · R (6) = Tactical Map in-mission · X (9) = Squad 1 · Y (8) = Squad 2 · Z (7) = Squad 3."
     ],
-    techSummary: "Technical Breakdown (68000 / RNC1 / 93C46 / TOM PIT 2 kHz)",
+    techSummary: "Architecture Overview (68000 / 93C46 EEPROM / TOM PIT 2 kHz Mouse)",
     techLines: [
-      "v1.0 Fix 1 — Service_Show buffer relocation (8 B): DRAM 0x040210, 0x05F39C, 0x05F426, 0x05F79C moved 0x000EC1B0 -> 0x000EC800.",
-      "v1.0 Fixes 2–5 — EEPROM & Roster (224 B at DRAM 0x061176): removes Boot Hill rewrite (0x02257A -> nop; nop), hooks atomic diff-only writer (0x0224EA), persists mRecruit_NextID with magic 'CF' (0x0221BE) and restores/reconstructs it + fixes empty sprite=-1 (0x0224E2).",
-      "v2.0 D-Pad Precision (in-place at 0x042E3E..0x043005): replaces sluggish +4/>>3/negw ramp with symmetric Q3 curve starting immediately at +-8 (+-1 px frame 1), clean reset on reversal, capped at +-48 (+-6 px/frame), plus 0.5x precision hold via Pro L (0xE5130 bit 18).",
-      "v2.0 2 kHz TOM PIT Mouse Driver (738 B in verified zero-padded ROM cave 0x995000 + 16 B DRAM state at 0x061254): PIT0=99, PIT1=132 (~1,999.3 Hz) installed via 0x03BA6A -> vector 0x100; disables PIT during the VBL body (0x0801/0x0901 -> 0x0109 before rte) to prevent TOM ihandler bus-arbiter lockout against VBL GPU/Blitter waits; decodes $F14000[15:12] via 4x4 Gray table (matching real Atari STM1, twomice2.s, MiSTer rtl/ps2_mouse.v, and JagLab) and latches $F14002[3:2] LMB/RMB with mutual-exclusion guard around ReadJoypads (0x03BE18) and SR=$2700 around EEPROM.",
-      "v2.0 Pro Controller & Hotkeys (hooked at dead Port 2 scan 0x03BF48): maps Pro X/Y/Z/R from raw 0xE5130 into 0xE5118 without disturbing Boot Hill cheat-code digit input (0x5BCDC)."
+      "v1.0 Fix 1 — Promotion & Memorial Buffer Relocation: moves the screen background decompression buffer into clean DRAM so Rank 9–15 badge sprites are never overwritten.",
+      "v1.0 Fixes 2–5 — EEPROM & Roster Hardening: eliminates unnecessary Boot Hill full-chip rewrites, switches to interrupt-safe diff-only 93C46 writes, persists the recruit roster counter with 1995 save compatibility, and clears empty squad slots on load.",
+      "v2.0 Precision D-Pad Curve: replaces the sluggish 1995 acceleration ramp with a symmetric smooth curve starting immediately at +-1 px on frame 1, clean reversal reset, capped at +-6 px/frame, plus 0.5x slow precision hold via Pro L.",
+      "v2.0 2 kHz TOM PIT Mouse Driver: samples Port 2 quadrature at ~2 kHz using a clean 4x4 Gray-code decoder (compatible with real Atari ST/Amiga adapters, MiSTer JoyPort2, BigPEmu, and JagLab), suspends PIT interrupts during VBL to respect original TOM bus arbitration, and protects joypad/EEPROM access.",
+      "v2.0 Pro Controller & Pause Hotkeys: maps Pro L/R/X/Y/Z directly without interfering with Boot Hill keypad code entry."
     ],
     compatSummary: "Verification Status & Hardware Compatibility",
     compatLines: [
@@ -990,9 +990,9 @@ const COPY = {
       {
         title: "Incluye los 5 Bugfixes de v1.0",
         items: [
-          "Crash en Ascensos y Caídos (Rangos 9–15) corregido en los 5 terrenos (0x0EC1B0 -> 0x0EC800)",
+          "Crash en Ascensos y Caídos (Rangos 9–15) corregido en los 5 terrenos",
           "Fin de reescrituras completas de EEPROM al entrar a Boot Hill (64 -> 0 escrituras)",
-          "Guardado atómico (SR=$2700) y diferencial en EEPROM 93C46 (64 -> ~13 escrituras; otro slot intacto)",
+          "Guardado atómico y diferencial en EEPROM 93C46 (64 -> ~13 escrituras; otro slot intacto)",
           "Bug de 'clones de Jools' corregido (100% compatible con partidas de 1995 + huecos vacíos corregidos)"
         ]
       }
@@ -1001,9 +1001,9 @@ const COPY = {
       {
         title: "Cuelgue en Ascensos y Caídos (Rangos 9–15)",
         items: [
-          "Corrige el solapamiento de 1.576 bytes en DRAM dentro de Service_Show sobre las insignias de Rango 9–15",
-          "Elimina las líneas corruptas en Rango 9 y el Address Error 68000 / freeze en Rangos 10–15 (desde Misión 5)",
-          "Reubica las 4 referencias del búfer de fondo de 0x0EC1B0 a 0x0EC800",
+          "Corrige el solapamiento en DRAM en las pantallas de Ascensos y Caídos sobre las insignias de Rango 9–15",
+          "Elimina las líneas corruptas en Rango 9 y el cuelgue en Rangos 10–15 (desde Misión 5)",
+          "Reubica las 4 referencias del búfer de fondo en DRAM libre segura",
           "Verificado en los 5 terrenos tanto en LOST IN SERVICE como en HEROES IN VICTORY"
         ]
       },
@@ -1011,7 +1011,7 @@ const COPY = {
         title: "Fiabilidad y Desgaste de EEPROM 93C46",
         items: [
           "Elimina la reescritura incondicional de 64 palabras en Boot Hill (visitas válidas = 0 escrituras)",
-          "Enmascara interrupciones 68000 (SR=$2700) en cada palabra escrita",
+          "Enmascara interrupciones 68000 durante cada palabra escrita para guardados atómicos",
           "Lee cada palabra antes y solo escribe las modificadas (guardar 1 slot baja de 64 a ~13 escrituras)",
           "Deja el otro slot de guardado completamente intacto"
         ]
@@ -1019,14 +1019,14 @@ const COPY = {
       {
         title: "Lista de Reclutas y Carga de Escuadrón",
         items: [
-          "Corrige el bug de 'clones de Jools': guarda y restaura mRecruit_NextID (0x1905C6) con firma 'CF'",
+          "Corrige el bug de 'clones de Jools' guardando y restaurando el contador de reclutas en el espacio libre del slot",
           "100% compatible con partidas guardadas de 1995",
-          "Corrige huecos vacíos del escuadrón al cargar (sprite = -1)",
+          "Corrige huecos vacíos del escuadrón al cargar una partida guardada",
           "Controles originales de 1995 sin cambios · mismo cartucho de 2 MiB firmado con jagcrypt -u"
         ]
       }
     ],
-    infoTitle: "Controles, Detalles Técnicos y Checksums",
+    infoTitle: "Controles, Notas de Arquitectura y Checksums",
     ctrlSummary: "Guía de Mouse v2.0, Pro Controller y Atajos en Pausa",
     ctrlLines: [
       "Mouse en Puerto 2 (ST / PS2 / Amiga): Botón Izquierdo = Caminar / Clic · Botón Derecho = Disparar · Izquierdo + Derecho juntos = Granada / Bazooka (funciona a la vez que el mando en Puerto 1).",
@@ -1035,13 +1035,13 @@ const COPY = {
       "Atajos de mouse en Pausa (con menú de pausa abierto): pulsa * (ASTERISCO) para alternar sensibilidad 1x / 2x · pulsa # (NUMERAL) para ciclar modo/eje Y (0 = ST estándar, 1 = ST Y-Invertido / adaptador Amiga dedicado, 2 = Mouse Amiga en adaptador ST, 3 = Amiga-en-ST Y-Invertido).",
       "Jaguar Pro Controller en Puerto 1 (también funciona con el teclado numérico): L (4) = mantener para cursor lento 0,5x · R (6) = Mapa táctico en misión · X (9) = Escuadrón 1 · Y (8) = Escuadrón 2 · Z (7) = Escuadrón 3."
     ],
-    techSummary: "Detalle técnico (68000 / RNC1 / 93C46 / TOM PIT 2 kHz)",
+    techSummary: "Resumen de Arquitectura (68000 / EEPROM 93C46 / Mouse TOM PIT 2 kHz)",
     techLines: [
-      "v1.0 Fix 1 — Reubicación en Service_Show (8 B): DRAM 0x040210, 0x05F39C, 0x05F426 y 0x05F79C de 0x000EC1B0 a 0x000EC800.",
-      "v1.0 Fixes 2–5 — EEPROM y Reclutas (224 B en DRAM 0x061176): elimina reescritura en Boot Hill (0x02257A), escritor atómico diferencial (0x0224EA), persistencia de mRecruit_NextID con firma 'CF' (0x0221BE) y restauración/compatibilidad 1995 + sprite=-1 (0x0224E2).",
-      "v2.0 D-Pad de precisión (in-place en 0x042E3E..0x043005): reemplaza la rampa +4/>>3/negw por curva Q3 simétrica (+-1 px inmediato en frame 1, reinicio limpio al invertir dirección, tope +-6 px/frame) más freno 0,5x con Pro L.",
-      "v2.0 Driver Mouse TOM PIT a 2 kHz (738 B en cueva limpia de ceros ROM 0x995000 + 16 B estado en DRAM 0x061254): PIT0=99, PIT1=132 (~1.999,3 Hz) instalado desde 0x03BA6A en vector 0x100; desactiva PIT durante el cuerpo del VBL (0x0801/0x0901 -> 0x0109 antes de rte) para respetar la arbitración TOM ihandler frente a GPU/Blitter; decodifica $F14000[15:12] con tabla Gray 4x4 (alineada a Atari STM1, twomice2.s, MiSTer rtl/ps2_mouse.v y JagLab) y latch de botones $F14002[3:2] con exclusión mutua sobre ReadJoypads y SR=$2700 en EEPROM.",
-      "v2.0 Pro Controller y Atajos (en escaneo muerto de Puerto 2 en 0x03BF48): mapea Pro X/Y/Z/R desde 0xE5130 hacia 0xE5118 sin afectar los códigos numéricos de Boot Hill (0x5BCDC)."
+      "v1.0 Fix 1 — Reubicación en Ascensos y Caídos: mueve el búfer de descompresión de fondo a DRAM segura para evitar corromper las insignias de Rangos 9–15.",
+      "v1.0 Fixes 2–5 — Blindaje de EEPROM y Reclutas: elimina reescrituras innecesarias en Boot Hill, implementa escritura atómica diferencial en 93C46, persiste el contador de reclutas con compatibilidad 1995 y limpia huecos vacíos al cargar.",
+      "v2.0 D-Pad de precisión: reemplaza la rampa original lenta por una curva simétrica suave (+-1 px inmediato en el primer frame, reinicio limpio al cambiar de dirección, tope +-6 px/frame) más freno 0,5x con Pro L.",
+      "v2.0 Driver de Mouse TOM PIT a 2 kHz: muestrea cuadratura en Puerto 2 a ~2 kHz con decodificador Gray 4x4 (compatible con adaptadores Atari ST/Amiga, MiSTer JoyPort2, BigPEmu y JagLab), pausa el PIT durante el VBL para respetar la arbitración original de TOM y protege lecturas de mandos/EEPROM.",
+      "v2.0 Pro Controller y Atajos: mapea Pro L/R/X/Y/Z sin interferir con la introducción de códigos numéricos en Boot Hill."
     ],
     compatSummary: "Estado de verificación y compatibilidad",
     compatLines: [

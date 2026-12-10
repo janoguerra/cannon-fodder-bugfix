@@ -38,13 +38,13 @@ Edition A — v2.0: Bugfix + Mouse & Controls  [cannon_fodder_v2_mouse_controls.
 Edition B — v1.0: Bugfix Only (Purist)  [cannon_fodder_bugfix.bps, 923 B]
   Strictly the 5 bugfixes with 100% unmodified retail controls:
   1. Promotion ("HEROES IN VICTORY") & Memorial ("LOST IN SERVICE") Rank 9-15
-     crash fix (relocates background buffer 0x0EC1B0 -> 0x0EC800, eliminating
-     the 1,576-byte overwrite over Rank 9-15 badge sprites).
-  2. Stops unconditional 64-word 93C46 EEPROM rewrites on Boot Hill (64 -> 0).
-  3. Atomic (SR=$2700), diff-only EEPROM writes (64 -> ~13 writes per slot).
-  4. Saves & restores mRecruit_NextID to fix "Jools clone" bug (100% compatible
-     with existing 1995 retail saves).
-  5. Fixes ghost empty squad slots on Load (sprite = -1).
+     crash fix (relocates the background buffer to eliminate the memory
+     overlap that corrupted Rank 9-15 badge sprites).
+  2. Stops unconditional full-chip 93C46 EEPROM rewrites on Boot Hill (64 -> 0).
+  3. Atomic, diff-only EEPROM writes (64 -> ~13 writes per slot).
+  4. Persists the recruit roster counter to fix the "Jools clone" bug (100%
+     compatible with existing 1995 retail saves).
+  5. Fixes ghost empty squad slots on Load.
 
 Both editions keep the exact 2 MiB flat cartridge size, 100% Stock 1993 Jaguar
 compatibility, and are signed with Atari SDK jagcrypt -u (Universal Header).
@@ -63,8 +63,8 @@ Cannon Fodder (World).j64 (2,097,152 bytes, CRC32 BDA405C6).
       (Right) and +Y (Down, non-inverted out of the box), LMB walk, RMB red
       crosshair + rifle fire, LMB+RMB grenade chord, Port 1 D-Pad coexistence,
       and Pause menu.
-    * Real 93C46 EEPROM persistence (.sav): both slots verified with magic
-      "CF" (0x4346), mRecruit_NextID=2, zeroed padding, and checksum 0x8B4E.
+    * Real 93C46 EEPROM persistence (.sav): both slots verified with valid
+      recruit-roster persistence and checksum.
     * Passive ADR-0015 D3 HWD1 telemetry in live Mission 1: 64/64 frames
       (closure_errors=0), OP ovr=0, clockwork 3-VBL (20.0 Hz) cadence, 71.1%
       68000 idle headroom (0 slowdown from 2 kHz PIT ISR).
@@ -102,8 +102,8 @@ Cannon Fodder (World).j64 (2,097,152 bytes, CRC32 BDA405C6).
       SHA-256: 8cf596d1f4995298f2f4bce7fea435ab43b1f4b2ceeaeb678944ac2a206febff
     cannon_fodder_bugfix.bps (923 B · CRC32 0x2144DF1C)
       SHA-256: f03d558bcda0190346e677faf4b843d785ef3de36480b2fe72cab82b88361ff6
-    index.html (62,864 B)
-      SHA-256: 6c527220f7b0abc921d7ffea09bf5a3620751225d359f0c83306b864068c9b44
+    index.html (62,184 B)
+      SHA-256: fed034aa4f322397a21e8dd1e5310c0a835c3a3a5070b549c78db95efd01fc8c
 
 
 ================================================================================
@@ -134,8 +134,8 @@ Edicion A — v2.0: Bugfix + Mouse y Controles  [cannon_fodder_v2_mouse_controls
       * X (Tecla 9) : Escuadron 1  |  Y (Tecla 8) : Escuadron 2  |  Z (Tecla 7) : Escuadron 3
 
 Edicion B — v1.0: Solo Bugfixes (Purista)  [cannon_fodder_bugfix.bps, 923 B]
-  Unicamente las 5 correcciones (crash Rangos 9-15 en Service_Show + 4 fixes de
-  EEPROM 93C46 y clones de Jools), manteniendo 100% los controles originales.
+  Unicamente las 5 correcciones (crash Rangos 9-15 en Ascensos/Caidos + 4 fixes
+  de EEPROM 93C46 y clones de Jools), manteniendo 100% los controles originales.
 
 No se distribuye ninguna ROM comercial; aporta tu propio volcado legal de
 Cannon Fodder (World).j64 (2.097.152 bytes, CRC32 0xBDA405C6).
